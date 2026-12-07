@@ -697,7 +697,7 @@
     "detailRemaining": 1,
     "newOfficial": 0,
     "photoEnriched": 0,
-    "stored": 26,
+    "stored": 12,
     "status": "partial"
   },
   "rechecks": {
@@ -706,5 +706,9 @@
     "unavailable": 0,
     "unconfirmed": 22
   },
-  "lastCompletedAt": "2026-12-07T18:26:20.966Z"
+  "lastCompletedAt": "2026-12-07T18:26:20.966Z",
+  "deduplication": {
+    "removed": 14,
+    "method": "cross-publisher content and campaign matching"
+  }
 }

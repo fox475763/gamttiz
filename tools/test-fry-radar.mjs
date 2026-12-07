@@ -130,3 +130,29 @@ test('reject unrelated crime headline and suppress identical syndicated articles
   assert.equal(dedupe([{title,publishedAt,url:'https://example.com/a'},{title,publishedAt,url:'https://another.example/b'}]).length,1);
   assert.equal(dedupe([{title:'첫 기사',url:'https://www.msn.com/ko-kr/news/a/ar-ABC123'},{title:'다른 제목',url:'https://www.msn.com/ko-kr/money/b/ar-ABC123'}]).length,1);
 });
+
+test('different publishers reporting the same named product launch produce one story',()=>{
+ const date='2026-11-27T03:00:00Z';
+ const a={id:'a',title:"롯데리아, 국산 감자 활용 'K-준 포테이토' 출시…30만개 한정",summary:'롯데리아 K-준 포테이토 30만개 한정 출시',url:'https://www.msn.com/ko-kr/news/a/ar-AA12',publishedAt:date};
+ const b={id:'b',title:'롯데리아, 청년농부 감자로 만든 케이준 감자튀김 30만개 한정 판매',summary:'롯데리아가 사이드 메뉴 ‘K-준 포테이토’를 선보인다. 30만 개 한정 판매',url:'https://publisher.example/b',publishedAt:date};
+ const out=dedupe([a,b]);
+ assert.equal(out.length,1);assert.equal(out[0].id,'b');assert.deepEqual(out[0].duplicateSources,[a.url]);
+ assert.equal(dedupe([...out,a]).length,1);
+ assert.equal(dedupe([a,{...b,title:'롯데리아 K-준 포테이토 품절',summary:'K-준 포테이토 품절 소식'}]).length,2);
+ assert.equal(dedupe([a,{...b,title:'롯데리아 K-준 포테이토 할인 쿠폰',summary:'K-준 포테이토 할인'}]).length,2);
+ assert.equal(dedupe([a,{...b,publishedAt:'2026-12-30T03:00:00Z'}]).length,2);
+});
+test('same brand and month do not merge different campaigns or incompatible offer dates',()=>{
+ const a={title:'롯데리아 포테이토 할인',summary:'포테이토 할인 1500원',url:'https://example.com/a',eventStart:'2026-12-01',eventEnd:'2026-12-10'};
+ const b={...a,url:'https://example.com/b',eventEnd:'2026-12-31'};
+ const c={...a,url:'https://other.example/c',summary:'포테이토 할인 2500원'};
+ assert.equal(dedupe([a,b,c]).length,3);
+ const d={title:"롯데리아 '트러플 프라이' 출시",summary:'트러플 프라이 출시',url:'https://example.com/d',publishedAt:'2026-12-01'};
+ const e={...d,title:"롯데리아 '치즈 프라이' 출시",summary:'치즈 프라이 출시',url:'https://example.com/e'};
+ assert.equal(dedupe([d,e]).length,2);
+});
+test('Christmas four-menu launch is one story even when headlines differ',()=>{
+ const a={title:'맥도날드, 치즈 4종에 트러플 더했다 … 크리스마스 한정 메뉴 출시',summary:'한국맥도날드가 크리스마스 시즌 한정 메뉴 4종을 선보인다',url:'https://example.com/a',publishedAt:'2026-11-24'};
+ const b={title:'맥도날드, 크리스마스 앞두고 신메뉴 4종 출시… 치즈 풍미 강화',summary:'크리스마스 시즌을 맞아 한정 메뉴 4종을 선보인다',url:'https://other.example/b',publishedAt:'2026-11-23'};
+ assert.equal(dedupe([a,b]).length,1);
+});

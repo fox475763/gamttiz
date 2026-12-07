@@ -88,7 +88,86 @@ export function dedupe(items){
     if(byUrl.has(url)||byTitle.has(key)||(longKey&&byLongHeadline.has(longKey))||(msnId&&byMsnId.has(msnId)))continue;
     byUrl.set(url,{...item,url});byTitle.add(key);if(longKey)byLongHeadline.add(longKey);if(msnId)byMsnId.add(msnId);
   }
-  return [...byUrl.values()];
+  return collapseRadarStories([...byUrl.values()]);
+}
+
+function storyCompact(s){return normalizeTitle(s).normalize("NFKC").replace(/[^a-z0-9가-힣]/gi,"");}
+
+function storyFeatures(item){
+ const title=String(item.title||""),summary=String(item.summary||""),text=title+" "+summary,compact=storyCompact(text);
+ const brands=[["롯데리아",/롯데리아|롯데grs|lotteria/i],["맥도날드",/맥도날드|mcdonald/i],["버거킹",/버거킹|burger\s*king/i],["맘스터치",/맘스터치|mom.?s\s*touch/i],["kfc",/\bKFC\b|케이에프씨/i],["프랭크버거",/프랭크버거|frank\s*burger/i],["노브랜드버거",/노브랜드\s*버거|no\s*brand\s*burger/i],["쉐이크쉑",/쉐이크쉑|shake\s*shack/i],["파이브가이즈",/파이브\s*가이즈|five\s*guys/i],["파파이스",/파파이스|popeyes/i],["다운타우너",/다운타우너/i],["바스버거",/바스버거/i]].filter(([,re])=>re.test(text)).map(([name])=>name);
+ const products=new Set();
+ for(const m of text.matchAll(/[‘“'"]([^’”'"\n]{2,45})[’”'"]/g)){
+  const name=storyCompact(m[1]);
+  if(name.length>=4&&/감자튀김|포테이토|프라이|후라이|프라이즈|양념감자|감튀홀더|frenchfries/.test(name)&&!/할인|쿠폰|행사|증정|한정판매|출시|프로모션|가격/.test(name)&&!/^(?:감자튀김|포테이토|프라이즈|양념감자|감튀홀더|프렌치프라이)$/.test(name))products.add(name);
+ }
+ if(/k준포테이토/.test(compact))products.add("k준포테이토");
+ if(/둠프라이/.test(compact))products.add("둠프라이");
+ const follow=title.match(/재출시|재입고|판매\s*재개|기간\s*연장|조기\s*종료|판매\s*종료|품절|가격\s*(?:인상|인하)|판매량|후기|리뷰|추가\s*(?:출시|할인|증정)|리뉴얼/g)||[];
+ const followKey=[...new Set(follow.map(storyCompact))].sort().join("|");
+ const type=s=>/할인|쿠폰|특가|세트업|사이즈업|무료\s*증정|1\s*\+\s*1|2\s*\+\s*1/.test(s)?"offer":/출시|선보|신메뉴|신제품|신상|한정판|한정\s*판매|신규\s*메뉴/.test(s)?"launch":/축제|페스티벌|팝업|오픈/.test(s)?"place":/이벤트|행사|프로모션|증정|혜택/.test(s)?"event":"";
+ const action=type(title)||type(summary),season=text.match(/크리스마스|할로윈|발렌타인|화이트데이|설날|추석|연말|월드컵/g)||[];
+ const facts={price:[],percent:[],quantity:[]};
+ for(const m of text.matchAll(/(\d[\d,]*)\s*(만|천)?\s*(원|%|개)/g)){
+  const n=Number(m[1].replace(/,/g,""))*(m[2]==="만"?10000:m[2]==="천"?1000:1);
+  facts[m[3]==="원"?"price":m[3]==="%"?"percent":"quantity"].push(n);
+ }
+ return {brands,products:[...products],action,followKey,season,menuCount:text.match(/(\d+)\s*종/)?.[1]||"",facts,title:storyCompact(title),body:storyCompact(summary),date:Date.parse(item.publishedAt||item.eventStart||item.collectedAt||""),start:item.eventStart||"",end:item.eventEnd||""};
+}
+
+function storySimilarity(a,b){
+ if(Math.min(a.length,b.length)<20)return 0;
+ const grams=s=>new Set(Array.from({length:s.length-3},(_,i)=>s.slice(i,i+4)));
+ const x=grams(a),y=grams(b);let common=0;for(const g of x)if(y.has(g))common++;
+ return common/Math.max(1,Math.min(x.size,y.size));
+}
+
+function storyCompatible(a,b){
+ if(a.start&&b.start&&a.start!==b.start||a.end&&b.end&&a.end!==b.end)return false;
+ if(a.followKey!==b.followKey)return false;
+ if(a.action&&b.action&&a.action!==b.action)return false;
+ if(a.brands.length&&b.brands.length&&!a.brands.some(x=>b.brands.includes(x)))return false;
+ if(a.products.length&&b.products.length&&!a.products.some(x=>b.products.includes(x)))return false;
+ for(const key of ["price","percent","quantity"]){const x=a.facts[key],y=b.facts[key];if(x.length&&y.length&&!x.some(v=>y.includes(v)))return false;}
+ return true;
+}
+
+function sameRadarStory(a,b){
+ if(!storyCompatible(a,b))return false;
+ if(!Number.isFinite(a.date)||!Number.isFinite(b.date)||Math.abs(a.date-b.date)>10*DAY)return false;
+ const sameBrand=a.brands.some(x=>b.brands.includes(x)),sameProduct=a.products.some(x=>b.products.includes(x));
+ const titleScore=storySimilarity(a.title,b.title),bodyScore=storySimilarity(a.body,b.body);
+ if(a.body.length>=50&&a.body===b.body)return true;
+ if(a.title.length>=24&&a.title===b.title)return true;
+ if(sameBrand&&sameProduct&&a.action&&a.action===b.action){
+   if(a.action==="launch")return true;
+   if(a.start&&b.start&&a.end&&b.end||titleScore>=.65&&bodyScore>=.5)return true;
+ }
+ if(sameBrand&&a.action==="launch"&&b.action==="launch"&&a.season.some(x=>b.season.includes(x))&&a.menuCount&&a.menuCount===b.menuCount&&a.menuCount!=="1")return true;
+ if(sameBrand&&a.action&&a.action===b.action&&(titleScore>=.83&&bodyScore>=.35||bodyScore>=.76&&Math.min(a.body.length,b.body.length)>=55))return true;
+ return bodyScore>=.9&&Math.min(a.body.length,b.body.length)>=75&&titleScore>=.55;
+}
+
+function storySourceRank(item){
+ const host=String(item.url).match(/^https?:\/\/([^/:?#]+)/i)?.[1]?.toLowerCase()||"";
+ const official=/(?:^|\.)(?:lotteeatz\.com|mcdonalds\.co\.kr|burgerking\.co\.kr|momstouch\.co\.kr|kfckorea\.com|frankburger\.co\.kr|shinsegaefood\.com|shakeshack\.kr|fiveguys\.co\.kr|popeyes\.co\.kr)$/.test(host)&&/공식/.test(String(item.source||""));
+ return (official?100:0)+(!/(?:^|\.)(?:msn\.com|news\.google\.com)$/.test(host)?30:0)+(item.eventStart&&item.eventEnd?14:0)+(item.imageUrl?8:0)+(/감자튀김|포테이토|프라이|후라이|감튀/.test(item.title)?6:0)+Math.min(5,Math.floor(String(item.summary||"").length/40))-(item.recheckStatus==="unavailable"?5:0);
+}
+
+function collapseRadarStories(items){
+ const groups=[];
+ for(const item of items){
+  if(!item?.url||!item.title)continue;
+  const f=storyFeatures(item);
+  const group=groups.find(g=>g.members.some(m=>sameRadarStory(f,m.f))&&g.members.every(m=>storyCompatible(f,m.f)));
+  if(group){group.members.push({item,f});if(storySourceRank(item)>storySourceRank(group.best))group.best=item;}
+  else groups.push({best:item,members:[{item,f}]});
+ }
+ return groups.map(g=>{
+  const best=g.best;
+  const aliases=g.members.flatMap(({item})=>[item.url,...(Array.isArray(item.duplicateSources)?item.duplicateSources:[])]).map(u=>canonical(u)).filter(u=>u&&u!==canonical(best.url));
+  return aliases.length?{...best,duplicateSources:[...new Set(aliases)].slice(0,100)}:best;
+ });
 }
 
 // Official Mom's Touch promotion links only, including the mobile template.

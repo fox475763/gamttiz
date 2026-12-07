@@ -22,6 +22,11 @@ const url=canonical(post.url);
 if(!blocked.items.some(x=>x.id===id||x.url===url)){
   blocked.items.push({id,url,removedAt:new Date().toISOString(),title:post.title});
 }
+// Suppress known syndicated copies as well as the selected representative.
+for(const duplicate of Array.isArray(post.duplicateSources)?post.duplicateSources:[]){
+ const alias=canonical(duplicate);
+ if(alias&&!blocked.items.some(x=>x.url===alias))blocked.items.push({url:alias,removedAt:new Date().toISOString(),title:post.title});
+}
 data.items=posts.filter(p=>p.id!==id);
 data.updatedAt=new Date().toISOString();
 await fs.writeFile(dataPath,JSON.stringify(data,null,2)+'\n');
