@@ -211,6 +211,18 @@ html.gtz-dock-intro .hero-scroll-cue svg{animation-play-state:paused}
   body.home-cinema #main>.hero.hero-dock-opening :is(.hero-dock-brand,.hero-scroll-cue){transition:none!important}
   .hero-scroll-cue svg{animation:none!important}
 }
+/* Dock name: an unscaled text label follows the focused character's actual bottom. */
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{
+  position:absolute;left:0;bottom:12%;z-index:200;display:block;width:max-content;
+  max-width:none;margin:0;padding:0;white-space:nowrap;pointer-events:none;
+  color:#fff;font-family:var(--type-sans),"Wanted Sans Variable",sans-serif;
+  font-size:clamp(9px,.72vw,11px);font-weight:500;line-height:12px;
+  letter-spacing:0;text-align:center;opacity:0;
+  transition:opacity 160ms ease;transform:translate3d(-200px,0,0);
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name.is-visible{opacity:1}
+@media(max-width:700px){body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hero-dock-name{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.hero-dock-friend{will-change:auto!important}}
 </style>
 </head>
@@ -329,6 +341,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!dock||!hero)return;
   const track=dock.querySelector('.hero-dock-track'),items=Array.from(track.children);
   if(!items.length)return;
+  const nameLabel=document.createElement('span');
+  nameLabel.className='hero-dock-name';
+  nameLabel.setAttribute('aria-hidden','true');
+  dock.append(nameLabel);
+  const names=items.map(item=>item.querySelector('img')?.alt||'');
+  let namedIndex=-1;
+  function hideName(){nameLabel.classList.remove('is-visible');}
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const mod=(n,m)=>((n%m)+m)%m,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   let width=0,art=0,step=0,cycle=0,offset=0,velocity=0,frame=0,last=0,drag=null;
@@ -356,6 +375,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(pointer!==null)lensX+=(pointer-lensX)*(motion.matches?1:1-Math.exp(-dt/42));
     if(lens<.001)lens=0;
     const radius=step*2.35;
+    let nearest=-1,nearestDistance=Infinity,nameX=0,nameLift=0;
+    let oldX=0,oldLift=0;
     for(let i=0;i<items.length;i++){
       const center=mod(i*step-offset+step*2,cycle)-step*2+step*.5;
       const d=center-lensX,weight=Math.exp(-Math.pow(d/radius*1.65,2))*lens;
@@ -365,6 +386,20 @@ document.addEventListener('DOMContentLoaded',()=>{
       const x=center+spread-art/2;
       items[i].style.transform='translate3d('+x.toFixed(2)+'px,'+(-lift).toFixed(2)+'px,0) scale('+scale.toFixed(3)+')';
       items[i].style.zIndex=String(Math.round(weight*100));
+      const visualCenter=x+art/2;
+      if(i===namedIndex){oldX=visualCenter;oldLift=lift;}
+      const distance=Math.abs(visualCenter-lensX);
+      if(pointer!==null&&visualCenter>=0&&visualCenter<=width&&distance<nearestDistance){
+        nearest=i;nearestDistance=distance;nameX=visualCenter;nameLift=lift;
+      }
+    }
+    if(nearest>=0&&nearestDistance<=step*.64&&names[nearest]){
+      if(namedIndex!==nearest){namedIndex=nearest;nameLabel.textContent=names[nearest];}
+      nameLabel.style.transform='translate3d('+nameX.toFixed(2)+'px,'+(-nameLift).toFixed(2)+'px,0) translate(-50%,calc(100% + 4px))';
+      nameLabel.classList.add('is-visible');
+    }else{
+      hideName();
+      if(namedIndex>=0)nameLabel.style.transform='translate3d('+oldX.toFixed(2)+'px,'+(-oldLift).toFixed(2)+'px,0) translate(-50%,calc(100% + 4px))';
     }
   }
   function active(){
@@ -383,7 +418,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!motion.matches||drag||Math.abs(velocity)>0||Math.abs(lens-(pointer===null?0:1))>.002)frame=requestAnimationFrame(tick);else last=0;
   }
   function sync(){
-    if(!active()){if(frame)cancelAnimationFrame(frame);frame=0;last=0;velocity=0;return;}
+    if(!active()){hideName();if(frame)cancelAnimationFrame(frame);frame=0;last=0;velocity=0;return;}
     if(!frame&&(dirty||!motion.matches||drag||velocity||pointer!==null||lens>0))frame=requestAnimationFrame(tick);
   }
   function move(e){
