@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:20:50.312Z",
+  "updatedAt": "2026-12-07T18:23:56.480Z",
   "items": [
     {
       "id": "8127be19e5a8",
@@ -13,7 +13,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cdn.shinailbo.co.kr/news/photo/202612/5090576_2087769_2858.png",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -28,8 +28,9 @@
       "eventStart": "2026-12-01",
       "eventEnd": "2026-12-31",
       "imageUrl": "https://img.lotteeatz.com/upload/event/CONTENT_IMG/2026/12/01/20261201093459323_6.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
-      "recheckStatus": "verified"
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
+      "recheckStatus": "verified",
+      "sourceTitle": "12월 롯데리아 이달의 쿠폰!"
     },
     {
       "id": "f2c3612a12d5",
@@ -42,7 +43,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -57,7 +58,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cdn.meconomynews.com/news/photo/202611/204246_208628_3550.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -72,7 +73,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cdn.ggilbo.com/news/photo/202611/1195979_1049370_5213.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -87,7 +88,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://files.mtn.co.kr/article-asset/2026/11/27/f8a47230-21c8-466b-9246-645852b156e7.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "identity-only"
     },
     {
@@ -102,7 +103,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cdn.iworldtoday.com/news/thumbnail/202611/425849_236560_439_v150.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -117,8 +118,23 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cdn.newsworks.co.kr/news/photo/202611/904625_906721_118.png",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
+    },
+    {
+      "id": "557898f709da",
+      "title": "'농가 상생 지원' 롯데리아, 국산 감자 활용 'K-준 포테이토' 한정 판매",
+      "url": "https://www.sportschosun.com/life/2026-11-26/202611260100166120015326",
+      "summary": "롯데리아가 'K-준 포테이토'를 신메뉴를 출시한다. K-준 포테이토는 국내 농산물 소비 촉진을 확대하기 위해 추진 중인 농가 상생 프로젝트 일환으로 진행됐다. 한정 판매되는 만큼 특별함도 더했다.",
+      "source": "스포츠조선",
+      "category": "event",
+      "publishedAt": "2026-11-26T05:52:00.000Z",
+      "collectedAt": "2026-12-07T18:23:37.309Z",
+      "eventStart": null,
+      "eventEnd": null,
+      "imageUrl": "https://www.sportschosun.com/article/html/2026/11/26/2026112601001661200153261_w.jpg",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
+      "recheckStatus": "identity-only"
     },
     {
       "id": "60b9c69254d4",
@@ -132,7 +148,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://cfnimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=999&simg=20261126133810047770923defd0cc106101128121.jpg&nmt=18",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -146,7 +162,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -160,7 +176,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -174,7 +190,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -188,7 +204,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -202,7 +218,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -217,7 +233,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://image.newdaily.co.kr/site/data/img/2026/11/24/2026112450039_0.jpg?u=20261124084802",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -231,7 +247,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -245,7 +261,7 @@
       "collectedAt": "2026-12-07T18:20:20.607Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -259,7 +275,7 @@
       "collectedAt": "2026-11-22T08:04:20.692Z",
       "eventStart": null,
       "eventEnd": null,
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -274,7 +290,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026111910374475010_1.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "identity-only"
     },
     {
@@ -292,7 +308,7 @@
       ],
       "collectedAt": "2026-11-11T10:05:13.132Z",
       "imageUrl": "https://www.kfckorea.com/nas/event/2026/11/04/SRTzLnqmgoHg.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "verified"
     },
     {
@@ -311,7 +327,7 @@
       ],
       "collectedAt": "2026-11-11T10:05:13.132Z",
       "imageUrl": "https://www.cstimes.com/news/photo/202611/726691_648193_4725.jpg",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "identity-only"
     },
     {
@@ -332,7 +348,7 @@
       "imageUrl": "https://cliimage.commutil.kr/phpwas/restmb_allidxmake.php?idx=999&nmt=12&pp=002&simg=2024060521161406522204ead079118023320716.jpg",
       "imageNote": "맥도날드 더블 맥스파이시 상하이 버거 과거 홍보 이미지 (2024년) · 2026년 KT 행사 배너가 아님",
       "imageSource": "https://www.lawissue.co.kr/view.php?ud=202406052115135103204ead0791_12",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "unconfirmed"
     },
     {
@@ -348,7 +364,7 @@
       "eventEnd": "2026-11-30",
       "imageUrl": "https://img.lotteeatz.com/upload/event/CONTENT_IMG/2026/10/30/20261030171329894_8.jpg",
       "sourceTitle": "오후 2시부터 6시까지! 리아스낵타임",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "verified"
     },
     {
@@ -364,7 +380,7 @@
       "eventEnd": "2026-11-30",
       "imageUrl": "https://img.lotteeatz.com/upload/event/CONTENT_IMG/2026/11/10/20261110142257514_9.jpg",
       "sourceTitle": "11월 롯데리아 이달의 쿠폰!",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "verified"
     },
     {
@@ -379,7 +395,7 @@
       "eventStart": null,
       "eventEnd": null,
       "imageUrl": "https://wimg.heraldcorp.com/news/cms/2026/08/31/news-p.v1.20260831.52678d2efeb54af2b9176aef02dec86c_P1.png",
-      "lastCheckedAt": "2026-12-07T18:20:50.312Z",
+      "lastCheckedAt": "2026-12-07T18:23:56.480Z",
       "recheckStatus": "identity-only"
     }
   ]
