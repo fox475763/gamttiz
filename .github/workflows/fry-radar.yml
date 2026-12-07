@@ -4,7 +4,18 @@ on:
   schedule:
     # Run once per day at 09:17 KST (00:17 UTC).
     - cron: '17 0 * * *'
+    # Recovery at 12:47 KST if today's primary collection has not completed.
+    - cron: '47 3 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fry-radar.yml'
+      - 'tools/collect-fry-radar.mjs'
+      - 'tools/collect-official-fry-radar.mjs'
+      - 'tools/fry-radar-*.mjs'
+      - 'tools/test-fry-radar.mjs'
+      - 'tools/check-fry-radar-data.mjs'
 
 permissions:
   contents: write
@@ -48,9 +59,11 @@ jobs:
       - name: Refresh authenticated deletion choices
         if: steps.due.outputs.run == 'true'
         run: node tools/sync-fry-delete-template.mjs
-      - name: Check site
+      - name: Validate collected radar data before publishing
         if: steps.due.outputs.run == 'true'
-        run: node tools/check-site.mjs
+        run: node tools/check-fry-radar-data.mjs
+      # Whole-site UI regression checks remain in site-check.yml; they must not
+      # prevent validated data-only updates from being published.
       - name: Publish updated data
         if: steps.due.outputs.run == 'true'
         id: publish
@@ -101,5 +114,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fry-radar-diagnostics-${{ github.run_id }}
-          path: data/fry-radar-health.json
+          path: |
+            data/fry-radar-health.json
+            data/fry-radar.json
           retention-days: 14

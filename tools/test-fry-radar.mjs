@@ -112,3 +112,21 @@ test('official Kakao channel root and exact path accepted, spoofed channels reje
   assert.equal(officialHostAllowed('https://www.burgerking.co.kr/event',burger),true);
   assert.equal(officialHostAllowed('https://burgerking.co.kr.fake.com/event',burger),false);
 });
+
+import {radarLookbackDays,irrelevantNewsTitle} from './fry-radar-common.mjs';
+test('daily recovery only retries a missed or stale primary run',()=>{
+  const now=Date.parse('2026-12-08T12:47:00+09:00');
+  assert.equal(collectionDue('47 3 * * *','2026-12-08T09:20:00+09:00',now),false);
+  assert.equal(collectionDue('47 3 * * *','2026-12-07T09:20:00+09:00',now),true);
+  assert.equal(collectionDue('47 3 * * *',null,now),true);
+  assert.equal(radarLookbackDays('2026-11-23T09:00:00+09:00',now),18);
+  assert.equal(radarLookbackDays('2026-10-01T09:00:00+09:00',now),30);
+});
+test('reject unrelated crime headline and suppress identical syndicated articles',()=>{
+  assert.equal(irrelevantNewsTitle('차 없이 드라이브스루 찾은 美남성…주문 안받자 위협·매장 침입'),true);
+  assert.equal(irrelevantNewsTitle('롯데리아 케이준 감자튀김 신메뉴 출시'),false);
+  const title='롯데리아 청년농부 국산 감자로 만든 케이준 포테이토 한정 출시';
+  const publishedAt='2026-12-07T00:00:00Z';
+  assert.equal(dedupe([{title,publishedAt,url:'https://example.com/a'},{title,publishedAt,url:'https://another.example/b'}]).length,1);
+  assert.equal(dedupe([{title:'첫 기사',url:'https://www.msn.com/ko-kr/news/a/ar-ABC123'},{title:'다른 제목',url:'https://www.msn.com/ko-kr/money/b/ar-ABC123'}]).length,1);
+});

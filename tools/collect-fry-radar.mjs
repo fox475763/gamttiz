@@ -1,10 +1,12 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import {fetchText,mapLimit} from './fry-radar-network.mjs';
-import {dedupe,FRY as fry} from './fry-radar-common.mjs';
+import {dedupe,FRY as fry,canonical as canonicalSource,radarLookbackDays,irrelevantNewsTitle} from './fry-radar-common.mjs';
 
 const output = new URL('../data/fry-radar.json', import.meta.url);
 const now = new Date();
+let priorHealth={};try{priorHealth=JSON.parse(await fs.readFile(new URL('../data/fry-radar-health.json',import.meta.url),'utf8'));}catch{}
+const lookbackDays=radarLookbackDays(priorHealth.lastCompletedAt,now.getTime());
 const queries = [
   // 국내 할인 및 이벤트
   '감튀 할인',
@@ -165,7 +167,7 @@ queries.push(
   "파이브가이즈 프라이 행사"
 );
 const scheduledQueries=[...new Set(queries)];
-console.log('[RSS 일정] 매시간 전체 '+scheduledQueries.length+'개 검색어 검사');
+console.log('[RSS 일정] 전체 '+scheduledQueries.length+'개 검색어 검사 / 최근 '+lookbackDays+'일');
 
 const decode = value => String(value || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#(x[\da-f]+|\d+);|&([a-z]+);/gi, (_, numeric, named) => {
   if (numeric) return String.fromCodePoint(parseInt(numeric.replace(/^x/i, ''), numeric.startsWith('x') ? 16 : 10));
@@ -276,13 +278,13 @@ for (const {query,xml,error} of feeds) {
   for (const match of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
     const item = match[1];
     const title = field(item,'title');
-    const url = canonical(field(item,'link'));
+    let url = canonical(field(item,'link'));
     const source = field(item,'News:Source') || new URL(url || 'https://example.com').hostname;
     const description = field(item,'description');
     const published = new Date(field(item,'pubDate'));
     const searchText = `${title} ${description}`;
-    if (!url || !fry.test(searchText) || !news.test(searchText) || exclude.test(title) || overseasOnly(title,url) || !Number.isFinite(published.getTime())) continue;
-    if (published > now || now - published > 14 * 86400000) continue;
+    if (!url || !fry.test(searchText) || !news.test(searchText) || (exclude.test(title)||irrelevantNewsTitle(title)) || overseasOnly(title,url) || !Number.isFinite(published.getTime())) continue;
+    if (published > now || now - published > lookbackDays * 86400000) continue;
     if (!/[가-힣]/.test(title) || /\.jp$|\.cn$|\.tw$/.test(new URL(url).hostname)) continue;
     if (found.has(url)||blockedUrls.has(url)||attemptedUrls.has(url)) continue;
     attemptedUrls.add(url);
@@ -293,6 +295,8 @@ for (const {query,xml,error} of feeds) {
       console.warn(`[원문 접근 실패] ${title}: ${url}`);
       continue;
     }
+    url=canonicalSource(verifiedPage.url);
+    if(!url||found.has(url)||blockedUrls.has(url)||overseasOnly(title,url))continue;
     const summary = description && fry.test(description) ? description.slice(0, 140) : title;
     const id = crypto.createHash('sha256').update(url).digest('hex').slice(0, 12);
     found.set(url,{id,title,url,summary,source,category:category(title,description),publishedAt:published.toISOString(),collectedAt:now.toISOString(),eventStart:null,eventEnd:null,...(verifiedPage.imageUrl?{imageUrl:verifiedPage.imageUrl}:{})});
@@ -363,8 +367,8 @@ for (const {query,xml,error} of googleFeeds) {
       const searchText = `${title} ${description}`;
 
       if (!publisher || !fry.test(searchText) || !news.test(searchText)) continue;
-      if (!/[가-힣]/.test(title) || exclude.test(title) || !Number.isFinite(published.getTime())) continue;
-      if (published > now || now - published > 14 * 86400000) continue;
+      if (!/[가-힣]/.test(title) || (exclude.test(title)||irrelevantNewsTitle(title)) || !Number.isFinite(published.getTime())) continue;
+      if (published > now || now - published > lookbackDays * 86400000) continue;
 
       let url;
       try {
@@ -378,7 +382,8 @@ for (const {query,xml,error} of googleFeeds) {
       }
 
       if (overseasOnly(title,url)) continue;
-      if (found.has(url)||blockedUrls.has(url)) continue;
+      if (found.has(url)||blockedUrls.has(url)||attemptedUrls.has(url)) continue;
+      attemptedUrls.add(url);
       if ([...found.values()].some(x => x.title === title)) continue;
 
       if (++checked > 6) break;
@@ -423,8 +428,8 @@ const healthFile = new URL('../data/fry-radar-health.json', import.meta.url);
 let health={};
 try{health=JSON.parse(await fs.readFile(healthFile,'utf8'));}catch{}
 health.checkedAt=now.toISOString();
-health.schedule='Hourly at :17 KST; stale-run recovery at :47; GitHub scheduling may be delayed';
-health.news={feedsSucceeded,failedFeeds,newsCandidates,googleCandidates,newVerified:added,availableQueries:scheduledQueries.length,attemptedBingQueries:scheduledQueries.length,attemptedGoogleQueries:googleQueries.length,rotatingOverHours:1,attemptedQueries:scheduledQueries,googleQueries,failures:feedFailures.slice(0,25),note:'Google News RSS publisher redirects are not assumed to be canonical article URLs. All Bing terms are attempted each hour with bounded concurrency and transient-error retries.'};
+health.schedule='Daily 09:17 KST; recovery at 12:47 KST if needed; GitHub scheduling may be delayed';
+health.news={lookbackDays,feedsSucceeded,failedFeeds,newsCandidates,googleCandidates,newVerified:added,availableQueries:scheduledQueries.length,attemptedBingQueries:scheduledQueries.length,attemptedGoogleQueries:googleQueries.length,rotatingOverHours:1,attemptedQueries:scheduledQueries,googleQueries,failures:feedFailures.slice(0,25),note:'Google News RSS publisher redirects are not assumed to be canonical article URLs. All Bing terms are attempted each collection with bounded concurrency and transient-error retries.'};
 await fs.writeFile(healthFile,JSON.stringify(health,null,2)+'\n');
 console.log(`Feeds: ${feedsSucceeded}; new verified items: ${added}; total: ${items.length}`);
 

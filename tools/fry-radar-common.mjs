@@ -66,16 +66,27 @@ export function isCurrent(item,clock=Date.now(),maxAgeDays=14){
   const published=Date.parse(item.publishedAt||'');
   return Number.isFinite(published)&&published<=clock&&clock-published<=maxAgeDays*DAY;
 }
+export function radarLookbackDays(lastCompletedAt,now=Date.now()){
+  const stamp=Date.parse(lastCompletedAt||'');
+  return Number.isFinite(stamp)&&stamp<=now?Math.min(30,Math.max(14,Math.ceil((now-stamp)/DAY)+2)):14;
+}
+export function irrelevantNewsTitle(title){
+  return /매장\s*침입|(?:주문|직원|점원).{0,22}(?:위협|폭행)|흉기|살인|총격|절도|강도|음주운전|교통사고|美남성|美여성/.test(String(title||''));
+}
 export function dedupe(items){
-  const byUrl=new Map(),byTitle=new Set();
+  const byUrl=new Map(),byTitle=new Set(),byLongHeadline=new Set(),byMsnId=new Set();
   for(const item of items){
     if(!item||!item.url||!item.title)continue;
     const url=canonical(item.url);
     if(!url)continue;
     const host=new URL(url).hostname.replace(/^www\./,'');
     const key=host+'|'+normalizeTitle(item.title)+'|'+(item.eventStart||'')+'|'+(item.eventEnd||'');
-    if(byUrl.has(url)||byTitle.has(key))continue;
-    byUrl.set(url,{...item,url});byTitle.add(key);
+    const titleKey=normalizeTitle(item.title).replace(/[‘’“”\"'…·.,!?:\s]/g,'');
+    const date=String(item.publishedAt||item.eventStart||'').slice(0,10);
+    const longKey=titleKey.length>=24&&date?titleKey+'|'+date:null;
+    const msnId=/(?:^|\.)msn\.com$/.test(host)?new URL(url).pathname.match(/\/ar-([a-z\d]+)\/?$/i)?.[1]:null;
+    if(byUrl.has(url)||byTitle.has(key)||(longKey&&byLongHeadline.has(longKey))||(msnId&&byMsnId.has(msnId)))continue;
+    byUrl.set(url,{...item,url});byTitle.add(key);if(longKey)byLongHeadline.add(longKey);if(msnId)byMsnId.add(msnId);
   }
   return [...byUrl.values()];
 }

@@ -353,7 +353,7 @@ await mapLimit([...items.values()],4,async post=>{
 });
 if(successes===0)console.warn('[공식 수집] 모든 출처 접근 실패: 기존 데이터는 유지됩니다.');
 data.items=dedupe([...items.values()].filter(allowedPost)).sort((a,b)=>Date.parse(b.publishedAt||b.eventStart||b.collectedAt||0)-Date.parse(a.publishedAt||a.eventStart||a.collectedAt||0)).slice(0,250);
-data.updatedAt=now.toISOString();
+if(successes>0||health.news?.feedsSucceeded>0)data.updatedAt=now.toISOString();
 await fs.writeFile(output,JSON.stringify(data,null,2)+'\n');
 health.checkedAt=now.toISOString();
 health.sources=sourceHealth.sort((a,b)=>officialSources.findIndex(s=>s.brand===a.brand)-officialSources.findIndex(s=>s.brand===b.brand));
