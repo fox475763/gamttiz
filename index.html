@@ -51,7 +51,7 @@ body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters{
   color:#ffb511;font-size:inherit;line-height:1;white-space:nowrap;
 }
 body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters span{
-  animation:none!important;transform:none!important;opacity:1!important;color:#ffb511!important;
+  animation:none!important;transform:none;opacity:1;color:#ffb511!important;
 }
 body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title .brand-subtitle,
 body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-subtitle{
@@ -124,6 +124,93 @@ html body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-st
 @media(prefers-reduced-motion:reduce){
   body.home-cinema #main>.hero.hero-dock-opening :is(#hero-title,.hero-dock){transition:none!important}
 }
+/* Hero v4: balanced permanent identity, character line, and next-scene cue. */
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{
+  gap:clamp(6px,1.4vh,18px);justify-content:center;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:none;color:#ffb511;text-align:center;opacity:1;transform:translate3d(0,0,0);
+  transition:opacity 760ms cubic-bezier(.22,.61,.36,1),transform 860ms cubic-bezier(.22,.61,.36,1);
+}
+.hero-dock-wordmark{
+  font-family:GamttizEN,var(--type-sans),sans-serif;font-weight:800;
+  font-size:clamp(40px,5.8vw,86px);line-height:1;letter-spacing:.025em;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{
+  margin:clamp(7px,1.2vh,14px) 0 0;color:#fff5d6;
+  font-family:var(--type-sans),"Wanted Sans Variable",sans-serif;font-size:clamp(13px,1.5vw,21px);font-weight:750;line-height:1.3;letter-spacing:.015em;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
+  height:calc(var(--dock-art-height)*1.88);min-height:calc(var(--dock-art-height)*1.88);
+}
+.hero-dock.is-ready .hero-dock-friend{bottom:12%}
+body.home-cinema #main>.hero.hero-dock-opening .hero-scroll-cue{
+  display:grid;place-items:center;flex:none;width:48px;height:48px;
+  margin:0;color:#fff5d6;opacity:1;transform:translate3d(0,0,0);
+  border:0;background:transparent;transition:opacity 650ms ease,transform 800ms ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-scroll-cue svg{animation:gtz-hero-scroll-nudge 1.9s cubic-bezier(.4,0,.2,1) infinite}
+.hero-scroll-cue:hover svg,.hero-scroll-cue:focus-visible svg{animation-play-state:paused}
+@keyframes gtz-hero-scroll-nudge{0%,100%{transform:translate3d(0,-4px,0);opacity:.65}50%{transform:translate3d(0,6px,0);opacity:1}}
+html.gtz-dock-intro body.home-cinema #main>.hero.hero-dock-opening :is(.hero-dock-brand,.hero-scroll-cue){
+  opacity:0;transform:translate3d(0,10px,0);pointer-events:none;
+}
+html.gtz-dock-intro .hero-scroll-cue{visibility:hidden}
+/* Wait for the existing home boot curtain before starting the letter wave. */
+html.gtz-dock-intro.gtz-home-boot body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters span{
+  opacity:0!important;
+}
+html.gtz-dock-intro:not(.gtz-home-boot) body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters span{
+  display:inline-block;transform-origin:50% 85%;
+  animation:gtz-logo-pop 720ms cubic-bezier(.22,.7,.28,1) both!important;
+  animation-delay:calc(var(--gtz-letter,0)*85ms)!important;
+}
+html.gtz-dock-intro:not(.gtz-home-boot) body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-subtitle{
+  animation:gtz-slogan-in 540ms 650ms cubic-bezier(.2,.65,.25,1) both;
+}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(1){--gtz-letter:0}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(2){--gtz-letter:1}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(3){--gtz-letter:2}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(4){--gtz-letter:3}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(5){--gtz-letter:4}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(6){--gtz-letter:5}
+.hero-dock-opening #hero-title .brand-letters span:nth-child(7){--gtz-letter:6}
+@keyframes gtz-logo-pop{
+  0%{opacity:0;transform:translate3d(0,.65em,0) rotate(-12deg) scale(.7,.8)}
+  52%{opacity:1;transform:translate3d(0,-.12em,0) rotate(5deg) scale(.95,1.12)}
+  76%{opacity:1;transform:translate3d(0,.035em,0) rotate(-2deg) scale(1.05,.94)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+@keyframes gtz-slogan-in{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+body.home-cinema #main>.hero.hero-dock-opening.is-intro-leaving #hero-title{
+  transform:translate3d(-50%,calc(-50% - 32px),0) scale(.88);
+}
+body.home-cinema #main>.hero.hero-dock-opening.is-intro-leaving #hero-title .brand-letters span{
+  animation:gtz-logo-out 430ms cubic-bezier(.42,0,.8,.45) both!important;
+  animation-delay:calc(var(--gtz-letter,0)*35ms)!important;
+}
+@keyframes gtz-logo-out{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}25%{opacity:1;transform:translate3d(0,.04em,0) scale(1.04,.94)}100%{opacity:0;transform:translate3d(0,-.48em,0) scale(.84,1.08)}}
+body.home-cinema.home-stage-moving .hero-scroll-cue svg,
+body.home-cinema.home-native-moving .hero-scroll-cue svg,
+body.home-cinema[data-home-scene]:not([data-home-scene="0"]) .hero-scroll-cue svg,
+html.gtz-dock-intro .hero-scroll-cue svg{animation-play-state:paused}
+@media(max-width:700px){
+  .hero-dock-wordmark{font-size:clamp(34px,10vw,60px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-size:clamp(13px,3.9vw,18px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:clamp(5px,1.4svh,13px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .hero-dock-wordmark{font-size:clamp(26px,7vh,43px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-size:12px;margin-top:3px}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-scroll-cue{height:32px;width:40px}
+  .hero-scroll-cue svg{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-cinema #main>.hero.hero-dock-opening :is(.hero-dock-brand,.hero-scroll-cue){transition:none!important}
+  .hero-scroll-cue svg{animation:none!important}
+}
 @media(prefers-reduced-motion:reduce){.hero-dock-friend{will-change:auto!important}}
 </style>
 </head>
@@ -136,6 +223,7 @@ html body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-st
     <section class="hero hero-dock-opening" aria-labelledby="hero-title">
   <div class="hero-dock-content">
     <h1 id="hero-title" class="hero-film" aria-label="GAMTTIZ — French Fry Lovers"><span class="brand-letters" aria-hidden="true"><span>G</span><span>A</span><span>M</span><span>T</span><span>T</span><span>I</span><span>Z</span></span><span class="brand-subtitle" aria-hidden="true">French Fry Lovers</span></h1>
+    <div class="hero-dock-brand" aria-hidden="true"><div class="hero-dock-wordmark">GAMTTIZ</div><p>We Love French Fries</p></div>
     <div id="collection" class="hero-dock" tabindex="0" role="region" aria-label="감띠즈 친구 16명. 좌우로 드래그하거나 방향키로 탐색하세요.">
       <div class="hero-dock-track" role="list"><div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-01.svg" width="57" height="142" alt="감띠" decoding="async" draggable="false"></div>
 <div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-02.svg" width="57" height="142" alt="뚱감띠" decoding="async" draggable="false"></div>
@@ -154,6 +242,7 @@ html body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-st
 <div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-15.svg" width="57" height="142" alt="버터갈릭감띠" decoding="async" draggable="false"></div>
 <div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-16.svg" width="57" height="142" alt="매콤감띠" decoding="async" draggable="false"></div></div>
     </div>
+    <a class="hero-scroll-cue" href="#about" aria-label="아래로 스크롤하여 다음 콘텐츠 보기"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><path d="M16 5v21m-8-8 8 8 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
     
@@ -346,11 +435,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   dock.classList.add('is-ready');measure();
   const root=document.documentElement;
   let introTimer=0,introObserver=null;
-  const finishIntro=()=>{clearTimeout(introTimer);introTimer=0;introObserver?.disconnect();root.classList.remove("gtz-dock-intro");dirty=true;sync();};
+  const finishIntro=()=>{clearTimeout(introTimer);introTimer=0;introObserver?.disconnect();if(root.classList.contains("gtz-dock-intro")&&!motion.matches&&!root.classList.contains("gtz-home-boot")&&document.body.dataset.homeScene==="0"){hero.classList.add("is-intro-leaving");setTimeout(()=>hero.classList.remove("is-intro-leaving"),950);}root.classList.remove("gtz-dock-intro");dirty=true;sync();};
   const scheduleIntro=()=>{
     if(!root.classList.contains("gtz-dock-intro")){finishIntro();return;}
     if(root.classList.contains("gtz-home-boot")||document.hidden||introTimer)return;
-    introTimer=setTimeout(finishIntro,1500);
+    introTimer=setTimeout(finishIntro,1800);
   };
   if(root.classList.contains("gtz-dock-intro")){
     introObserver=new MutationObserver(scheduleIntro);introObserver.observe(root,{attributes:true,attributeFilter:["class"]});scheduleIntro();
