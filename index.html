@@ -5,7 +5,7 @@
   <title>GAMTTIZ 감띠즈 — French Fry Lovers</title>
   <meta name="description" content="감자튀김을 사랑하는 우리, 감띠즈. 16종의 아크릴 키링과 감띠즈 홀더를 만나보세요.">
   <meta name="theme-color" content="#e93636">
-  <script>if("scrollRestoration" in history)history.scrollRestoration="manual";document.documentElement.classList.add("gtz-home-boot");setTimeout(()=>{if(!window.GTZHomeBootManaged)document.documentElement.classList.remove("gtz-home-boot");},8000);</script>
+  <script>if("scrollRestoration" in history)history.scrollRestoration="manual";document.documentElement.classList.add("gtz-home-boot");if((!location.hash||location.hash==="#"||location.hash==="#collection")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("gtz-dock-intro");setTimeout(()=>document.documentElement.classList.remove("gtz-dock-intro"),11000);setTimeout(()=>{if(!window.GTZHomeBootManaged)document.documentElement.classList.remove("gtz-home-boot");},8000);</script>
   <style>html.gtz-home-boot .home-scroll-viewport{opacity:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important;scroll-snap-type:none!important;scroll-behavior:auto!important;overflow-anchor:none!important}html.gtz-home-boot .home-ambient{background:#d62c30}html.gtz-home-boot .home-scroll-viewport *{scroll-behavior:auto!important}</style>
   <meta property="og:title" content="GAMTTIZ — French Fry Lovers">
   <meta property="og:description" content="작은 감자튀김, 저마다의 이야기. 감띠즈 키링 컬렉션을 만나보세요.">
@@ -34,14 +34,16 @@ body.home-cinema.home-fullpage #main>section.hero.hero-dock-opening{
 }
 body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{
   position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  width:100%;min-width:0;gap:clamp(14px,3.4vh,40px);text-align:center;
+  width:100%;min-width:0;gap:0;text-align:center;
 }
 body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title,
 body.home-cinema #main>.hero.hero-dock-opening #hero-title{
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
-  width:auto;min-height:0;max-width:90%;margin:0;padding:0;gap:0;
-  font-size:clamp(30px,4.2vw,58px);line-height:1;letter-spacing:-.045em;
-  color:#ffb511;animation:none;transform:none;
+  position:absolute;inset:50% auto auto 50%;z-index:2;pointer-events:none;
+  width:max-content;min-height:0;max-width:94%;margin:0;padding:0;gap:0;
+  font-size:clamp(58px,11vw,180px);line-height:1;letter-spacing:-.045em;
+  color:#ffb511;animation:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.97);
+  transition:opacity 780ms cubic-bezier(.22,.61,.36,1),transform 850ms cubic-bezier(.22,.61,.36,1);
 }
 body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title .brand-letters,
 body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters{
@@ -53,12 +55,13 @@ body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters span{
 }
 body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title .brand-subtitle,
 body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-subtitle{
-  color:#fff5d6!important;align-self:center;font-size:clamp(10px,1.05vw,14px);
+  color:#fff5d6!important;align-self:center;font-size:clamp(13px,1.9vw,26px);
   line-height:1.4;font-weight:650;letter-spacing:.14em;margin:10px 0 0;
 }
 body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
-  --dock-art-height:clamp(108px,21vh,185px);--dock-art-width:clamp(60px,7.8vw,106px);--dock-gap:clamp(40px,4vw,76px);
-  position:relative;isolation:isolate;width:100%;flex:0 0 auto;min-height:calc(var(--dock-art-height)*1.95);height:calc(var(--dock-art-height)*1.95);padding:0;
+  --dock-art-height:clamp(136px,27vh,238px);--dock-art-width:clamp(76px,9vw,132px);--dock-gap:clamp(22px,2.2vw,44px);
+  position:relative;isolation:isolate;width:100%;flex:0 0 auto;min-height:calc(var(--dock-art-height)*2.16);height:calc(var(--dock-art-height)*2.16);padding:0;
+  opacity:1;transform:translate3d(0,0,0);transition:opacity 850ms cubic-bezier(.22,.61,.36,1),transform 950ms cubic-bezier(.22,.61,.36,1);
   overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
@@ -70,25 +73,19 @@ body.home-cinema #main>.hero.hero-dock-opening .hero-dock:focus-visible{outline:
 .hero-dock-friend{width:var(--dock-art-width);height:var(--dock-art-height);flex:0 0 var(--dock-art-width);position:relative;display:block;min-width:0;min-height:0;overflow:visible;pointer-events:none;transform-origin:center bottom}
 body.home-cinema #main>.hero.hero-dock-opening .hero-dock-friend img{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;margin:0;padding:0;aspect-ratio:auto;object-fit:contain;object-position:center bottom;overflow:visible;transform:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .hero-dock.is-ready .hero-dock-track{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
-.hero-dock.is-ready .hero-dock-friend{position:absolute;left:0;bottom:12%;will-change:transform;backface-visibility:hidden}
-body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link{
-  display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;
-  color:#fff8e8;font-size:13px;font-weight:650;text-decoration:none;border-bottom:1px solid #fff8e855;
-  padding:0 2px;transition:border-color .2s;
-}
-body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link:hover{border-color:#fff8e8}
+.hero-dock.is-ready .hero-dock-friend{position:absolute;left:0;bottom:24%;will-change:transform;backface-visibility:hidden}
+
 @media(max-width:700px){
   body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
-    --dock-art-height:clamp(92px,18svh,145px);--dock-art-width:clamp(48px,14vw,73px);--dock-gap:clamp(32px,9vw,49px);
+    --dock-art-height:clamp(116px,23svh,185px);--dock-art-width:clamp(58px,17vw,90px);--dock-gap:clamp(22px,5.5vw,34px);
   }
-  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:clamp(14px,3.3svh,30px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:0}
   body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title,
-  body.home-cinema #main>.hero.hero-dock-opening #hero-title{font-size:clamp(29px,8.5vw,43px)}
+  body.home-cinema #main>.hero.hero-dock-opening #hero-title{font-size:clamp(45px,12.8vw,90px)}
 }
 @media(max-height:480px) and (orientation:landscape){
-  body.home-cinema #main>.hero.hero-dock-opening .hero-dock{--dock-art-height:clamp(62px,18vh,100px)}
-  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:4px}
-  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link{min-height:32px}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock{--dock-art-height:clamp(74px,23vh,120px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:0}
 }
 /* Opening scene only: disable the generated bottom-fries layer itself.
    Do not change the dotted ::after layer, the dock, or any later scene. */
@@ -107,6 +104,25 @@ html body.home-cinema[data-home-scene="0"] .home-ambient{
 }
 html body.home-cinema .home-ambient .stage-color-layer[data-stage-hero]{
   --fries-opacity:0!important;--fries-image:none!important;
+}
+/* Intro is tied to actual first-frame visibility; after it, only characters remain. */
+html.gtz-dock-intro body.home-cinema #main>.hero.hero-dock-opening #hero-title{
+  opacity:1;transform:translate3d(-50%,-50%,0) scale(1);
+}
+html.gtz-dock-intro body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
+  opacity:0;transform:translate3d(0,12px,0);pointer-events:none;
+}
+html body.home-cinema:not(.home-native-touch)[data-home-scene="0"] .home-ambient::after{
+  --stage-dot-mask:radial-gradient(circle at 13% 17%,#fff 0 2px,transparent 3px),radial-gradient(circle at 29% 45%,#fff 0 3px,transparent 4px),radial-gradient(circle at 46% 22%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 67% 31%,#fff 0 2.5px,transparent 3.5px),radial-gradient(circle at 83% 59%,#fff 0 2px,transparent 3px),radial-gradient(circle at 22% 78%,#fff 0 2px,transparent 3px),radial-gradient(circle at 58% 69%,#fff 0 3px,transparent 4px),radial-gradient(circle at 74% 86%,#fff 0 1.5px,transparent 2.5px);
+  opacity:.17!important;
+}
+html body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-stage-hero]::after,
+html body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-stage-hero].is-palette::after{
+  background:radial-gradient(circle at 14% 15%,#ffd16c 0 2px,transparent 3px),radial-gradient(circle at 86% 13%,#ffd16c 0 3px,transparent 4px),radial-gradient(circle at 75% 31%,#ffd16c 0 2px,transparent 3px),radial-gradient(circle at 12% 42%,#ffd16c 0 3px,transparent 4px),radial-gradient(circle at 89% 57%,#ffd16c 0 2px,transparent 3px),radial-gradient(circle at 27% 72%,#ffd16c 0 2.5px,transparent 3.5px),radial-gradient(circle at 72% 82%,#ffd16c 0 3.5px,transparent 4.5px),radial-gradient(circle at 42% 90%,#ffd16c 0 2px,transparent 3px)!important;
+  opacity:.20!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-cinema #main>.hero.hero-dock-opening :is(#hero-title,.hero-dock){transition:none!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-dock-friend{will-change:auto!important}}
 </style>
@@ -138,7 +154,6 @@ html body.home-cinema .home-ambient .stage-color-layer[data-stage-hero]{
 <div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-15.svg" width="57" height="142" alt="버터갈릭감띠" decoding="async" draggable="false"></div>
 <div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-16.svg" width="57" height="142" alt="매콤감띠" decoding="async" draggable="false"></div></div>
     </div>
-    <a class="hero-dock-link" href="collection.html">감띠즈 도감 <span aria-hidden="true">↗</span></a>
   </div>
 </section>
     
@@ -264,7 +279,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   }
   function active(){
-    return !document.hidden&&visible&&(!document.body.classList.contains('home-fullpage')||document.body.dataset.homeScene==='0'||document.body.dataset.homeScene===undefined)&&!window.GTZHomeMotion?.scrolling&&!document.documentElement.classList.contains('gtz-wallet-open');
+    return !document.documentElement.classList.contains("gtz-dock-intro")&&!document.hidden&&visible&&(!document.body.classList.contains('home-fullpage')||document.body.dataset.homeScene==='0'||document.body.dataset.homeScene===undefined)&&!window.GTZHomeMotion?.scrolling&&!document.documentElement.classList.contains('gtz-wallet-open');
   }
   function tick(t){
     frame=0;if(!active()){last=0;return;}
@@ -329,6 +344,22 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   dock.addEventListener('blur',()=>{pointer=null;dirty=true;sync();});
   dock.classList.add('is-ready');measure();
+  const root=document.documentElement;
+  let introTimer=0,introObserver=null;
+  const finishIntro=()=>{clearTimeout(introTimer);introTimer=0;introObserver?.disconnect();root.classList.remove("gtz-dock-intro");dirty=true;sync();};
+  const scheduleIntro=()=>{
+    if(!root.classList.contains("gtz-dock-intro")){finishIntro();return;}
+    if(root.classList.contains("gtz-home-boot")||document.hidden||introTimer)return;
+    introTimer=setTimeout(finishIntro,1500);
+  };
+  if(root.classList.contains("gtz-dock-intro")){
+    introObserver=new MutationObserver(scheduleIntro);introObserver.observe(root,{attributes:true,attributeFilter:["class"]});scheduleIntro();
+    document.addEventListener("visibilitychange",scheduleIntro);
+    document.addEventListener("gtz-home-scene",()=>{if(document.body.dataset.homeScene!=="0")finishIntro();});
+    dock.addEventListener("focus",finishIntro,{once:true});
+    addEventListener("pageshow",e=>{if(e.persisted)finishIntro();});
+    motion.addEventListener?.("change",()=>{if(motion.matches)finishIntro();});
+  }
   if('ResizeObserver' in window)new ResizeObserver(measure).observe(dock);else addEventListener('resize',measure,{passive:true});
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(hero);
   document.addEventListener('gtz-home-scene',()=>{if(document.body.dataset.homeScene!=='0'){pointer=null;drag=null;over=false;dock.classList.remove('is-dragging');}dirty=true;sync();});
