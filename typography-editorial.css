@@ -204,10 +204,10 @@ body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-size:10px;fo
     font-size:var(--gtz-t-section);line-height:1.19;letter-spacing:var(--gtz-type-section-tracking);font-weight:700;
   }
   body.home-cinema.home-fullpage:not(.edition-page) #main .story-row:not(.reverse){
-    grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4vw,64px);align-items:center;
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,4vw,64px);align-items:center;
   }
   body.home-cinema.home-fullpage:not(.edition-page) #main .story-row.reverse{
-    grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4vw,64px);align-items:center;
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,4vw,64px);align-items:center;
   }
   body.home-cinema.home-fullpage:not(.edition-page) #main .story-row .story-copy{display:block;min-width:0;max-width:var(--gtz-type-copy);text-align:left;align-self:center}
   body.home-cinema.home-fullpage:not(.edition-page) #main .story-row .story-copy>p:not(.eyebrow),
