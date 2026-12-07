@@ -24,6 +24,74 @@
   <script src="member-model.js?v=20261123friends16" defer></script><script src="home-license.js?v=20261126finalpolish28" defer></script>
 <link rel="stylesheet" href="liquid-glass.css?v=20261125menustable11">  <link rel="stylesheet" href="home-focus.css?v=20261125softyellow1">
   <link rel="stylesheet" href="home-mobile-hero.css?v=20261126compositorfade24">
+<style id="gtz-hero-dock-style">
+/* Homepage only: the original artwork becomes a continuous, interactive line. */
+body.home-cinema #main>section.hero.hero-dock-opening,
+body.home-cinema.home-fullpage #main>section.hero.hero-dock-opening{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;align-content:center;
+  width:100%;max-width:none;min-width:0;min-height:0;height:auto;padding:clamp(16px,3vh,36px) 0;
+  gap:0;background:transparent;border:0;box-shadow:none;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  width:100%;min-width:0;gap:clamp(14px,3.4vh,40px);text-align:center;
+}
+body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title,
+body.home-cinema #main>.hero.hero-dock-opening #hero-title{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  width:auto;min-height:0;max-width:90%;margin:0;padding:0;gap:0;
+  font-size:clamp(30px,4.2vw,58px);line-height:1;letter-spacing:-.045em;
+  color:#ffb511;animation:none;transform:none;
+}
+body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title .brand-letters,
+body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters{
+  display:flex;justify-content:center;align-items:center;gap:.055em;margin:0;padding:0;
+  color:#ffb511;font-size:inherit;line-height:1;white-space:nowrap;
+}
+body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-letters span{
+  animation:none!important;transform:none!important;opacity:1!important;color:#ffb511!important;
+}
+body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title .brand-subtitle,
+body.home-cinema #main>.hero.hero-dock-opening #hero-title .brand-subtitle{
+  color:#fff5d6!important;align-self:center;font-size:clamp(10px,1.05vw,14px);
+  line-height:1.4;font-weight:650;letter-spacing:.14em;margin:10px 0 0;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
+  --dock-art-height:clamp(150px,29vh,260px);--dock-art-width:clamp(72px,10.6vw,142px);
+  position:relative;isolation:isolate;width:100%;height:calc(var(--dock-art-height)*1.63);
+  overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock.is-dragging{cursor:grabbing}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock:focus-visible{outline:2px solid #fff4c9;outline-offset:-5px}
+.hero-dock-track{height:100%;position:relative;display:flex;align-items:center;gap:clamp(12px,2vw,32px);overflow-x:auto;scrollbar-width:none}
+.hero-dock-track::-webkit-scrollbar{display:none}
+.hero-dock-friend{width:var(--dock-art-width);height:var(--dock-art-height);flex:0 0 var(--dock-art-width);display:grid;place-items:center;pointer-events:none;transform-origin:center bottom}
+.hero-dock-friend img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.hero-dock.is-ready .hero-dock-track{display:block;overflow:visible}
+.hero-dock.is-ready .hero-dock-friend{position:absolute;left:0;bottom:8%;will-change:transform;backface-visibility:hidden}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link{
+  display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;
+  color:#fff8e8;font-size:13px;font-weight:650;text-decoration:none;border-bottom:1px solid #fff8e855;
+  padding:0 2px;transition:border-color .2s;
+}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link:hover{border-color:#fff8e8}
+@media(max-width:700px){
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock{
+    --dock-art-height:clamp(125px,25svh,205px);--dock-art-width:clamp(66px,20vw,99px);
+  }
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:clamp(14px,3.3svh,30px)}
+  body.home-cinema.home-fullpage #main>.hero.hero-dock-opening #hero-title,
+  body.home-cinema #main>.hero.hero-dock-opening #hero-title{font-size:clamp(29px,8.5vw,43px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock{--dock-art-height:clamp(80px,23vh,130px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:4px}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link{min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){.hero-dock-friend{will-change:auto!important}}
+</style>
 </head>
 <body class="home-cinema">
   <div class="home-ambient" aria-hidden="true"></div>
@@ -31,18 +99,33 @@
   <header class="header"><a class="wordmark" href="#" aria-label="감띠즈 홈">GAMTTIZ<span>French Fry Lovers</span></a><nav aria-label="주 메뉴"><a href="collection.html">Collection</a><a href="products.html">Products</a><a href="project.html">Project Info</a><a href="license.html">MY ID</a><a href="member.html">Member</a><a href="play.html">Play</a><a href="news.html">Notice</a><a class="nav-social" href="https://www.instagram.com/gamttiz_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav></header>
   <div class="home-scroll-viewport" role="region" aria-label="홈 콘텐츠" tabindex="0">
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><h1 id="hero-title" class="hero-film" aria-label="GAMTTIZ — French Fry Lovers"><span class="brand-letters" aria-hidden="true"><span>G</span><span>A</span><span>M</span><span>T</span><span>T</span><span>I</span><span>Z</span></span><span class="brand-subtitle" aria-hidden="true">French Fry Lovers</span></h1><p class="hero-description">반듯해도, 휘어져도, 조금 타도 괜찮아.<br>저마다의 매력을 가진 감띠즈를 만나보세요.</p></div>
-      <div class="hero-poster"><div class="poster-viewport" data-artwork="illustration"><img src="assets/illustrations/friend-01.svg" alt="감띠 캐릭터 일러스트" fetchpriority="high" decoding="async"></div><a href="#collection" class="poster-link">감띠즈 만나보기 <span aria-hidden="true">↓</span></a></div>
-    </section>
+    <section class="hero hero-dock-opening" aria-labelledby="hero-title">
+  <div class="hero-dock-content">
+    <h1 id="hero-title" class="hero-film" aria-label="GAMTTIZ — French Fry Lovers"><span class="brand-letters" aria-hidden="true"><span>G</span><span>A</span><span>M</span><span>T</span><span>T</span><span>I</span><span>Z</span></span><span class="brand-subtitle" aria-hidden="true">French Fry Lovers</span></h1>
+    <div id="collection" class="hero-dock" tabindex="0" role="region" aria-label="감띠즈 친구 16명. 좌우로 드래그하거나 방향키로 탐색하세요.">
+      <div class="hero-dock-track" role="list"><div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-01.svg" width="57" height="142" alt="감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-02.svg" width="57" height="142" alt="뚱감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-03.svg" width="57" height="142" alt="케이준띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-04.svg" width="57" height="142" alt="탄감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-05.svg" width="57" height="142" alt="덜감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-06.svg" width="57" height="142" alt="케찹 감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-07.svg" width="57" height="142" alt="빙빙이" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-08.svg" width="57" height="142" alt="휜감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-09.svg" width="57" height="142" alt="감감이와 띠띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-10.svg" width="57" height="142" alt="울룩불룩띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-11.svg" width="57" height="142" alt="웨지감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-12.svg" width="57" height="142" alt="부스러끼" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-13.svg" width="57" height="142" alt="두리감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-14.svg" width="57" height="142" alt="촉촉감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-15.svg" width="57" height="142" alt="버터갈릭감띠" decoding="async" draggable="false"></div>
+<div class="hero-dock-friend" role="listitem"><img src="assets/illustrations/friend-16.svg" width="57" height="142" alt="매콤감띠" decoding="async" draggable="false"></div></div>
+    </div>
+    <a class="hero-dock-link" href="collection.html">감띠즈 도감 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
     
 
-    <section id="collection" class="collection section"><div class="section-heading"><div><h2><a href="collection.html" aria-label="감띠즈를 소개합니다! 도감 바로가기">감띠즈를 소개합니다!</a></h2></div><p>16종의 감띠, 저마다의 이야기를 만나보세요.</p></div><div class="collection-tools"><a id="collection-dex" class="text-button" href="collection.html" aria-label="16종 감띠즈 도감 바로가기">감띠즈 도감 ↗</a></div><div id="friends-carousel" class="collection-carousel" role="region" aria-roledescription="캐러셀" aria-label="감띠즈 친구 16명">
-  <div class="collection-carousel-window" tabindex="0" aria-label="감띠즈 목록, 좌우로 드래그하여 탐색"><div id="gallery" class="gallery collection-carousel-track" aria-live="off"></div></div>
-  <div class="collection-carousel-navigation">
-    <input id="friends-scroll" type="range" min="0" max="1000" value="0" aria-label="감띠 목록 가로 스크롤">
-  </div>
-</div><noscript><p>키링 갤러리를 보려면 브라우저에서 JavaScript를 켜주세요.</p></noscript></section>
+    
 <section id="about" class="stories section" aria-label="감띠즈 이야기">
       <article class="story-row"><div class="story-image" data-static-photo><img src="assets/lifestyle-studio.jpg" width="1280" height="720" alt="새빨간 감띠즈 홀더와 나란히 놓인 기존 감띠 키링" loading="lazy" decoding="async" srcset="assets/display/lifestyle-studio-jpg-480.webp 480w, assets/display/lifestyle-studio-jpg-960.webp 960w" sizes="(max-width: 600px) 94vw, (max-width: 1000px) 65vw, 720px" data-gtz-display="1"></div><div class="story-copy"><h2 class="numbered-story-title"><span class="story-step">01</span><span>감자튀김의 익숙하고<br>새로운 모습!</span></h2><p>감자튀김을 먹으면서 한 번쯤 봤던, 또는 처음 보는 새로운 모습의 감자튀김들을 감띠즈를 통해 만나 보세요!</p></div></article>
     </section>
@@ -117,6 +200,124 @@ scrim.addEventListener('click',e=>{if(!ready()){e.stopImmediatePropagation();mod
 document.addEventListener('keydown',e=>{if(!ready()&&e.key==='Escape')mode('closed');});
 window.addEventListener('pagehide',()=>{cancel();if(!ready())mode('closed');});
 window.addEventListener('pageshow',()=>{if(!ready())mode('closed');});
-})();</script></body></html>
+})();</script><script id="gtz-hero-dock-script">
+document.addEventListener('DOMContentLoaded',()=>{
+  'use strict';
+  const dock=document.querySelector('.hero-dock'),hero=dock?.closest('.hero');
+  if(!dock||!hero)return;
+  const track=dock.querySelector('.hero-dock-track'),items=Array.from(track.children);
+  if(!items.length)return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const mod=(n,m)=>((n%m)+m)%m,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let width=0,art=0,step=0,cycle=0,offset=0,velocity=0,frame=0,last=0,drag=null;
+  let pointer=null,lens=0,lensX=0,visible=true,over=false,paused=false;
+  let rect=null,dirty=true;
+  function measure(){
+    const prev=cycle;
+    width=dock.clientWidth;art=items[0].offsetWidth;
+    if(!width||!art)return;
+    step=Math.max(art*1.08,(width+art*3)/items.length);
+    cycle=step*items.length;
+    offset=prev?mod(offset/prev*cycle,cycle):mod(step*.5-width*.5,cycle);
+    rect=dock.getBoundingClientRect();dirty=true;draw(16);sync();
+  }
+  function localX(e){
+    rect=dock.getBoundingClientRect();
+    return (e.clientX-rect.left)*width/Math.max(1,rect.width);
+  }
+  function draw(dt){
+    if(!cycle)return;
+    const target=pointer===null?0:1;
+    const ease=motion.matches?1:1-Math.exp(-dt/65);
+    lens+=(target-lens)*ease;
+    if(pointer!==null)lensX+=(pointer-lensX)*(motion.matches?1:1-Math.exp(-dt/42));
+    if(lens<.001)lens=0;
+    const radius=step*2.35;
+    for(let i=0;i<items.length;i++){
+      const center=mod(i*step-offset+step*2,cycle)-step*2+step*.5;
+      const d=center-lensX,weight=Math.exp(-Math.pow(d/radius*1.65,2))*lens;
+      const scale=1+.56*weight;
+      const spread=Math.sign(d)*step*.54*lens*(1-Math.exp(-Math.pow(Math.abs(d)/Math.max(1,step),1.3)))*Math.exp(-Math.abs(d)/(step*4));
+      const lift=weight*art*.15;
+      const x=center+spread-art/2;
+      items[i].style.transform='translate3d('+x.toFixed(2)+'px,'+(-lift).toFixed(2)+'px,0) scale('+scale.toFixed(3)+')';
+      items[i].style.zIndex=String(Math.round(weight*100));
+    }
+  }
+  function active(){
+    return !document.hidden&&visible&&(!document.body.classList.contains('home-fullpage')||document.body.dataset.homeScene==='0'||document.body.dataset.homeScene===undefined)&&!window.GTZHomeMotion?.scrolling&&!document.documentElement.classList.contains('gtz-wallet-open');
+  }
+  function tick(t){
+    frame=0;if(!active()){last=0;return;}
+    const dt=last?Math.min(40,t-last):16;last=t;
+    if(!drag?.moving){
+      const auto=(!motion.matches&&!over&&!drag)?23:0;
+      const speed=auto+velocity;
+      offset=mod(offset+speed*dt/1000,cycle||1);
+      velocity*=Math.exp(-dt/230);if(Math.abs(velocity)<2)velocity=0;
+    }
+    draw(dt);dirty=false;
+    if(!motion.matches||drag||Math.abs(velocity)>0||Math.abs(lens-(pointer===null?0:1))>.002)frame=requestAnimationFrame(tick);else last=0;
+  }
+  function sync(){
+    if(!active()){if(frame)cancelAnimationFrame(frame);frame=0;last=0;velocity=0;return;}
+    if(!frame&&(dirty||!motion.matches||drag||velocity||pointer!==null||lens>0))frame=requestAnimationFrame(tick);
+  }
+  function move(e){
+    if(drag&&e.pointerId===drag.id){
+      const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+      if(!drag.moving&&Math.max(Math.abs(dx),Math.abs(dy))>7){
+        if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)*1.05){drag=null;pointer=null;over=false;dirty=true;sync();return;}
+        drag.moving=true;dock.classList.add('is-dragging');
+        try{dock.setPointerCapture(e.pointerId);}catch{}
+      }
+      if(drag.moving){
+        const x=localX(e),now=performance.now(),delta=x-drag.lastX;
+        offset=mod(offset-delta,cycle||1);
+        drag.v=clamp(-delta/Math.max(8,now-drag.time)*1000,-1500,1500);
+        drag.lastX=x;drag.time=now;pointer=clamp(x,0,width);dirty=true;sync();return;
+      }
+    }
+    if(e.pointerType==='mouse'||drag){pointer=clamp(localX(e),0,width);dirty=true;sync();}
+  }
+  function release(e,cancel=false){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!cancel&&drag.moving&&performance.now()-drag.time<100&&!motion.matches)velocity=drag.v;
+    drag=null;dock.classList.remove('is-dragging');
+    if(e.pointerType!=='mouse'||cancel){pointer=null;over=false;}
+    else if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom){pointer=null;over=false;}
+    dirty=true;sync();
+  }
+  dock.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=true;pointer=localX(e);lensX=pointer;velocity=0;dirty=true;sync();}});
+  dock.addEventListener('pointerleave',e=>{if(!drag){over=false;pointer=null;dirty=true;sync();}});
+  dock.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary||drag)return;
+    const x=localX(e);pointer=lensX=x;velocity=0;over=e.pointerType==='mouse';drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,lastX:x,time:performance.now(),v:0,moving:false};
+    if(e.pointerType==='mouse')try{dock.setPointerCapture(e.pointerId);}catch{}
+    dirty=true;sync();
+  });
+  dock.addEventListener('pointermove',move);
+  dock.addEventListener('pointerup',e=>release(e));
+  dock.addEventListener('pointercancel',e=>release(e,true));
+  dock.addEventListener('lostpointercapture',e=>release(e,true));
+  dock.addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    if(e.cancelable)e.preventDefault();offset=mod(offset+e.deltaX*(e.deltaMode===1?16:e.deltaMode===2?width:1),cycle||1);velocity=0;dirty=true;sync();
+  },{passive:false});
+  dock.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    e.preventDefault();offset=mod(offset+(e.key==='ArrowRight'?step:-step),cycle||1);pointer=null;velocity=0;dirty=true;sync();
+  });
+  dock.addEventListener('blur',()=>{pointer=null;dirty=true;sync();});
+  dock.classList.add('is-ready');measure();
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(dock);else addEventListener('resize',measure,{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(hero);
+  document.addEventListener('gtz-home-scene',()=>{if(document.body.dataset.homeScene!=='0'){pointer=null;drag=null;over=false;dock.classList.remove('is-dragging');}dirty=true;sync();});
+  document.addEventListener('gtz-home-scroll-state',sync);
+  document.addEventListener('visibilitychange',sync);motion.addEventListener?.('change',()=>{dirty=true;sync();});
+  addEventListener('pageshow',()=>{dirty=true;measure();sync();});sync();
+});
+</script>
+</body></html>
 
 
