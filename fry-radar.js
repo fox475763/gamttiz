@@ -403,7 +403,7 @@
       if(epoch!==generation||!isActive())return;
       if(healthView&&healthResult.status==='fulfilled'){
         const at=new Date(healthResult.value.checkedAt);
-        if(Number.isFinite(at.getTime()))healthView.textContent=(healthResult.value.summary?.status==='partial'?'일부 수집 경로 점검 필요 · ':'')+(healthResult.value.summary?.sources?`${healthResult.value.summary.reachable}/${healthResult.value.summary.sources}개 공식 경로 연결 · `:'')+'최근 검사 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(at);
+        if(Number.isFinite(at.getTime())){const last=Date.parse(healthResult.value.lastCompletedAt||'');const stale=!Number.isFinite(last)||Date.now()-last>30*3600000;healthView.textContent=(stale?'업데이트 지연 · ':healthResult.value.summary?.status==='partial'?'일부 수집 경로 점검 필요 · ':'')+(healthResult.value.summary?.sources?`${healthResult.value.summary.reachable}/${healthResult.value.summary.sources}개 공식 경로 연결 · `:'')+'최근 검사 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(at);}else healthView.textContent='수집 상태를 확인하지 못했어요.';
       }
       if(healthView&&healthResult.status==='rejected')healthView.textContent='수집 상태를 확인하지 못했어요.';
       if(dataResult.status!=='fulfilled')throw Error('data unavailable');

@@ -14,10 +14,10 @@ for(const item of data.items||[]){
  for(const field of ['publishedAt','collectedAt'])if((field==='collectedAt'||item[field]!=null)&&!Number.isFinite(Date.parse(item[field])))errors.push('Invalid '+field+': '+item.id);
  for(const field of ['eventStart','eventEnd'])if(item[field]!=null&&dateOnly(item[field])!==item[field])errors.push('Invalid '+field+': '+item.id);
  if(item.eventStart&&item.eventEnd&&item.eventStart>item.eventEnd)errors.push('Reversed event range: '+item.id);
- if(item.imageUrl)try{const u=new URL(item.imageUrl);if(u.protocol!=='https:'||/\\.(?:svg|ico)$/i.test(u.pathname))throw Error();}catch{errors.push('Invalid image URL: '+item.id);}
+ if(item.imageUrl)try{const u=new URL(item.imageUrl);if(u.protocol!=='https:'||/\.(?:svg|ico)$/i.test(u.pathname))throw Error();}catch{errors.push('Invalid image URL: '+item.id);}
 }
 if(!Array.isArray(health.sources)||health.sources.length<8)errors.push('Missing official source diagnostics');
 if(!Number.isInteger(health.news?.feedsSucceeded)||health.news.feedsSucceeded<0)errors.push('Missing RSS diagnostics');
 if(!Number.isFinite(Date.parse(health.checkedAt)))errors.push('Invalid health checkedAt');
 if(health.summary?.stored!==data.items?.length)errors.push('Stored count mismatch');
-if(errors.length){console.error(errors.join('\\n'));process.exitCode=1;}else console.log('Radar data validation passed: '+data.items.length+' posts');
+if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('Radar data validation passed: '+data.items.length+' posts');

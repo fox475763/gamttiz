@@ -423,7 +423,7 @@ if (!feedsSucceeded) console.warn('[RSS 경고] 모든 피드 실패: 기존 게
 const items = dedupe([...found.values()].filter(allowedPost)).sort((a,b)=>
   (Date.parse(b.publishedAt || b.eventStart) || 0) - (Date.parse(a.publishedAt || a.eventStart) || 0)
 ).slice(0,250);
-await fs.writeFile(output,JSON.stringify({updatedAt:now.toISOString(),items},null,2)+'\n');
+await fs.writeFile(output,JSON.stringify({updatedAt:feedsSucceeded?now.toISOString():previous.updatedAt,items},null,2)+'\n');
 const healthFile = new URL('../data/fry-radar-health.json', import.meta.url);
 let health={};
 try{health=JSON.parse(await fs.readFile(healthFile,'utf8'));}catch{}
