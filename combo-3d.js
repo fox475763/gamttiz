@@ -251,7 +251,7 @@ function createPng(indices) {
   ctx.fillText(indices.length + ' / 5 FRIENDS', 1012, 112);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#33241c';
-  ctx.font = '800 66px "Wanted Sans Variable",sans-serif';
+  ctx.font = '800 66px "LINE Seed KR",sans-serif';
   ctx.fillText('나만의 감띠 홀더', 68, 246);
   ctx.fillStyle = '#b32d29';
   ctx.font = '700 25px GamttizEN,sans-serif';
@@ -269,7 +269,7 @@ function createPng(indices) {
   ctx.font = '800 27px GamttizEN,sans-serif';
   ctx.fillText('INSIDE MY HOLDER', 70, 1470);
   ctx.fillStyle = '#33241c';
-  ctx.font = '800 42px "Wanted Sans Variable",sans-serif';
+  ctx.font = '800 42px "LINE Seed KR",sans-serif';
   const labels = indices.map(index => products[index].name);
   labels.forEach((label, i) => {
     const column = i % 2;
@@ -280,10 +280,10 @@ function createPng(indices) {
     ctx.beginPath();ctx.arc(x + 21, y - 12, 21, 0, Math.PI * 2);ctx.fill();
     ctx.fillStyle = '#a72a23';ctx.font = '800 21px GamttizEN,sans-serif';
     ctx.textAlign = 'center';ctx.fillText(String(i + 1).padStart(2, '0'), x + 21, y - 5);ctx.textAlign = 'left';
-    ctx.fillStyle = '#33241c';ctx.font = '700 33px "Wanted Sans Variable",sans-serif';
+    ctx.fillStyle = '#33241c';ctx.font = '700 33px "LINE Seed KR",sans-serif';
     ctx.fillText(label, x + 58, y, 400);
   });
-  ctx.fillStyle = '#9b6549';ctx.font = '500 22px "Wanted Sans Variable",sans-serif';
+  ctx.fillStyle = '#9b6549';ctx.font = '500 22px "LINE Seed KR",sans-serif';
   ctx.fillText('좋아하는 감띠를 담아 만든 나만의 조합', 70, 1843);
   ctx.textAlign = 'right';ctx.fillStyle = '#b62924';ctx.font = '700 22px GamttizEN,sans-serif';
   ctx.fillText('@gamttiz_official', 1010, 1843);ctx.textAlign = 'left';

@@ -2,7 +2,7 @@
    Final stylesheet: shared type scale, optical rhythm, and component-specific exceptions.
    Brand marks, original character names, card artwork, game and scroll mechanics preserved. */
 :root{
-  --type-sans:"Wanted Sans Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --type-sans:"LINE Seed KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --gtz-t-display:clamp(2.625rem,4.7vw,4.5rem);
   --gtz-t-section:clamp(1.875rem,3.25vw,3.125rem);
   --gtz-t-sub:clamp(1.375rem,1.9vw,1.75rem);
@@ -12,11 +12,11 @@
   --gtz-t-small:.8125rem;
   --gtz-t-caption:.75rem;
   --gtz-t-label:.6875rem;
-  --gtz-t-display-weight:790;
-  --gtz-t-heading-weight:740;
-  --gtz-t-track-display:-.042em;
-  --gtz-t-track-heading:-.032em;
-  --gtz-t-track-body:-.012em;
+  --gtz-t-display-weight:700;
+  --gtz-t-heading-weight:700;
+  --gtz-t-track-display:-.035em;
+  --gtz-t-track-heading:-.025em;
+  --gtz-t-track-body:-.008em;
   --gtz-t-space-1:4px;--gtz-t-space-2:8px;--gtz-t-space-3:12px;
   --gtz-t-space-4:16px;--gtz-t-space-5:24px;--gtz-t-space-6:32px;
   --gtz-t-measure:44em;
@@ -25,11 +25,11 @@
   --gtz-body:var(--gtz-t-body);--gtz-label:var(--gtz-t-label);
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:var(--type-sans);font-size:var(--gtz-t-body);font-weight:430;line-height:1.68;letter-spacing:var(--gtz-t-track-body);font-kerning:normal;word-break:keep-all;overflow-wrap:break-word}
+body{font-family:var(--type-sans);font-size:var(--gtz-t-body);font-weight:400;line-height:1.68;letter-spacing:var(--gtz-t-track-body);font-kerning:normal;word-break:keep-all;overflow-wrap:break-word}
 button,input,select,textarea{font-family:var(--type-sans);letter-spacing:var(--gtz-t-track-body)}
 /* Identity font is a deliberate exception, not the default reading face. */
 body :is(.wordmark,.wordmark span,.brand-letters,.brand-subtitle,.hero-dock-wordmark){font-family:GamttizEN,var(--type-sans)}
-body :is(.header,.experience-header) nav[aria-label="주 메뉴"] a{font-family:var(--type-sans);font-size:.8125rem;font-weight:650;line-height:1.45;letter-spacing:-.01em}
+body :is(.header,.experience-header) nav[aria-label="주 메뉴"] a{font-family:var(--type-sans);font-size:.8125rem;font-weight:700;line-height:1.45;letter-spacing:-.01em}
 body :is(.header,.experience-header) .wordmark{letter-spacing:.018em}
 body :is(.header,.experience-header) .wordmark span{letter-spacing:.085em;line-height:1.35}
 body:not(.license-page) main :is(h1,h2,h3,h4):not(.hero-film){font-family:var(--type-sans);font-synthesis:none;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
@@ -48,16 +48,16 @@ body:not(.license-page) #main :is(.eyebrow,.clean-kicker,.fx-kicker,.member-kick
   font-family:var(--type-sans);font-size:var(--gtz-t-label);font-weight:700;line-height:1.5;letter-spacing:.09em
 }
 body:not(.license-page):not(.home-cinema) #main :is(.project-lead,.catalog-hero-copy>p:not(.eyebrow),.news-hero>p:not(.eyebrow),.play-hub>p:not(.eyebrow),.experience-intro>p:not(.eyebrow),.fx-heading>p:not(.eyebrow),.member-intro,.member-lock-lead,.dex-masthead-title>p:last-child){
-  font-size:var(--gtz-t-lead);font-weight:430;line-height:1.65;letter-spacing:var(--gtz-t-track-body);max-inline-size:var(--gtz-t-measure);text-wrap:pretty
+  font-size:var(--gtz-t-lead);font-weight:400;line-height:1.65;letter-spacing:var(--gtz-t-track-body);max-inline-size:var(--gtz-t-measure);text-wrap:pretty
 }
 body:not(.license-page) #main :is(.hub-grid p,.news-body,.news-card-info p,.quiz-story,.quiz-reason,.member-note p,.project-ideas p,.project-facts dd,.combo-instruction,.play-note){
-  font-size:var(--gtz-t-body);font-weight:430;line-height:1.72;letter-spacing:var(--gtz-t-track-body);text-wrap:pretty
+  font-size:var(--gtz-t-body);font-weight:400;line-height:1.72;letter-spacing:var(--gtz-t-track-body);text-wrap:pretty
 }
 body:not(.license-page) #main :is(figcaption,.catalog-caption,.spec-note,.fx-footnote,.radar-updated,.news-card-info small,.catalog-card-text small,.clean-note,.clean-credit){
-  font-size:var(--gtz-t-caption);font-weight:500;line-height:1.55;letter-spacing:0
+  font-size:var(--gtz-t-caption);font-weight:400;line-height:1.55;letter-spacing:0
 }
 body:not(.license-page) #main :is(.button,.text-button,.hub-action,.catalog-jump,.quiz-save,.quiz-share,.quiz-copy,.member-btn,.draw-replay,.download-combo){
-  font-weight:650;line-height:1.4;letter-spacing:-.012em
+  font-weight:700;line-height:1.4;letter-spacing:-.012em
 }
 /* Repeating heading blocks share a 4/8px rhythm; do not change the canvas/grid tracks. */
 body:not(.home-cinema):not(.license-page) #main :is(.experience-intro,.play-hub,.fx-heading,.news-hero,.dex-masthead-title,.member-hub-head) :is(.eyebrow,.member-kicker){margin-block:0 var(--gtz-t-space-3)}
@@ -69,60 +69,60 @@ body.play-page #main .hub-grid>a>p{font-size:var(--gtz-t-body);line-height:1.68;
 body.play-page #main .hub-grid>a>b{font-size:var(--gtz-t-small);line-height:1.4;font-weight:700}
 /* Home chapters: preserve fitted viewport scenes and the opening dock. */
 body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.section-heading h2,.radar-preview-heading h2,.story-copy h2,.holder-copy h2,.home-license-copy h2,.home-package-copy h2,.home-news-feed-head h2,.home-news h2,.home-contact h2,.social h2,.guide>h2){
-  font-family:var(--type-sans);font-size:var(--gtz-t-section);font-weight:770;line-height:1.2;letter-spacing:var(--gtz-t-track-heading);text-wrap:balance
+  font-family:var(--type-sans);font-size:var(--gtz-t-section);font-weight:700;line-height:1.2;letter-spacing:var(--gtz-t-track-heading);text-wrap:balance
 }
 body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.section-heading>p,.story-copy>p:not(.eyebrow),.holder-copy>p:not(.eyebrow),.home-license-copy>#home-license-description,.home-package-copy>p:not(.eyebrow),.radar-preview-heading p,.home-news>p,.home-contact>div>p){
-  font-size:var(--gtz-t-lead);font-weight:430;line-height:1.62;letter-spacing:var(--gtz-t-track-body);text-wrap:pretty
+  font-size:var(--gtz-t-lead);font-weight:400;line-height:1.62;letter-spacing:var(--gtz-t-track-body);text-wrap:pretty
 }
 body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.story-copy,.holder-copy,.home-package-copy) h2{margin-block:0 var(--gtz-t-space-3)}
 body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.story-copy,.holder-copy,.home-package-copy)>p:not(.eyebrow){margin-block:0 var(--gtz-t-space-4)}
-body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>strong{font-size:var(--gtz-t-sub);font-weight:740;line-height:1.28;letter-spacing:-.027em}
+body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>strong{font-size:var(--gtz-t-sub);font-weight:700;line-height:1.28;letter-spacing:-.027em}
 body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>small{font-size:var(--gtz-t-small);line-height:1.55;letter-spacing:var(--gtz-t-track-body)}
 body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-copy h3,
-body.home-cinema:not(.edition-page) #main .radar-preview-item h3{font-size:var(--gtz-t-card);font-weight:730;line-height:1.35;letter-spacing:-.022em}
+body.home-cinema:not(.edition-page) #main .radar-preview-item h3{font-size:var(--gtz-t-card);font-weight:700;line-height:1.35;letter-spacing:-.022em}
 body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-copy p{font-size:var(--gtz-t-small);line-height:1.6;letter-spacing:var(--gtz-t-track-body)}
 body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-copy small{font-size:var(--gtz-t-caption);line-height:1.45;font-weight:550}
-body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-family:var(--type-sans);font-weight:660;letter-spacing:.005em;line-height:1.4}
-body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-family:var(--type-sans);font-weight:500;letter-spacing:0;line-height:12px}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-family:var(--type-sans);font-weight:700;letter-spacing:.005em;line-height:1.4}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-family:var(--type-sans);font-weight:400;letter-spacing:0;line-height:12px}
 /* Product and project editorial grids: same type scale, independent of the home. */
-body.edition-page #main .clean-scene h1{font-size:var(--gtz-t-display);font-weight:790;line-height:1.14;letter-spacing:var(--gtz-t-track-display)}
-body.edition-page #main .clean-scene h2{font-size:var(--gtz-t-section);font-weight:760;line-height:1.22;letter-spacing:var(--gtz-t-track-heading)}
+body.edition-page #main .clean-scene h1{font-size:var(--gtz-t-display);font-weight:700;line-height:1.14;letter-spacing:var(--gtz-t-track-display)}
+body.edition-page #main .clean-scene h2{font-size:var(--gtz-t-section);font-weight:700;line-height:1.22;letter-spacing:var(--gtz-t-track-heading)}
 body.edition-page #main .clean-scene .clean-kicker{font-size:var(--gtz-t-label);letter-spacing:.09em;font-weight:700;line-height:1.5}
-body.edition-page #main .clean-scene .clean-lead{font-size:var(--gtz-t-lead);font-weight:430;line-height:1.64;letter-spacing:var(--gtz-t-track-body);max-inline-size:var(--gtz-t-measure);text-wrap:pretty}
+body.edition-page #main .clean-scene .clean-lead{font-size:var(--gtz-t-lead);font-weight:400;line-height:1.64;letter-spacing:var(--gtz-t-track-body);max-inline-size:var(--gtz-t-measure);text-wrap:pretty}
 body.edition-page #main .clean-scene :is(.clean-copy,.clean-heading)>.clean-kicker{margin-block:0 var(--gtz-t-space-3)}
 body.edition-page #main .clean-scene :is(.clean-copy,.clean-heading)>:is(h1,h2){margin-block:0 var(--gtz-t-space-3)}
 body.edition-page #main .clean-scene :is(.clean-copy,.clean-heading)>.clean-lead{margin-block:0}
-body.edition-page #main .clean-gallery :is(.edition-character strong,.catalog-card-text strong){font-size:clamp(.75rem,1.05vw,.9375rem);font-weight:650;line-height:1.4;letter-spacing:-.015em}
+body.edition-page #main .clean-gallery :is(.edition-character strong,.catalog-card-text strong){font-size:clamp(.75rem,1.05vw,.9375rem);font-weight:700;line-height:1.4;letter-spacing:-.015em}
 body.edition-page #main :is(.clean-package-grid,.clean-box-grid,.clean-goods) figcaption{font-size:var(--gtz-t-caption);font-weight:550;line-height:1.5}
 /* Catalog and dex compact labels retain their functional sizes. */
 body.dex-page #main .dex-masthead h1{font-size:var(--gtz-t-display);line-height:1.14;letter-spacing:var(--gtz-t-track-display)}
-body.dex-page #main #dex-profile .profile-info h2{font-size:var(--gtz-t-section);font-weight:760;line-height:1.2;letter-spacing:var(--gtz-t-track-heading)}
+body.dex-page #main #dex-profile .profile-info h2{font-size:var(--gtz-t-section);font-weight:700;line-height:1.2;letter-spacing:var(--gtz-t-track-heading)}
 body.dex-page #main #dex-profile .profile-lore h3{font-size:var(--gtz-t-card);line-height:1.35;font-weight:700;letter-spacing:-.02em}
 body.dex-page #main #dex-profile :is(.profile-lore p,.profile-info p){line-height:1.65;letter-spacing:var(--gtz-t-track-body)}
 body.dex-page #main #dex-profile :is(.profile-secret,.profile-episode)>h3{font-size:1rem;line-height:1.4}
-body.experience-page #main .quiz-question{font-size:var(--gtz-t-sub);font-weight:740;line-height:1.4;letter-spacing:-.026em}
-body.experience-page #main .quiz-option{font-size:.9375rem;font-weight:620;line-height:1.55;letter-spacing:var(--gtz-t-track-body)}
+body.experience-page #main .quiz-question{font-size:var(--gtz-t-sub);font-weight:700;line-height:1.4;letter-spacing:-.026em}
+body.experience-page #main .quiz-option{font-size:.9375rem;font-weight:700;line-height:1.55;letter-spacing:var(--gtz-t-track-body)}
 body.experience-page #main .quiz-result-copy h3{font-size:var(--gtz-t-section);line-height:1.18;letter-spacing:var(--gtz-t-track-heading)}
 body.daily-page #main .draw-machine h2{font-size:var(--gtz-t-sub);line-height:1.3;letter-spacing:var(--gtz-t-track-heading)}
 /* Member and radar: prioritize article scanning, dates and filters. */
 body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) h1{font-size:var(--gtz-t-display);line-height:1.12;letter-spacing:var(--gtz-t-track-display)}
-body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .member-intro{font-size:var(--gtz-t-lead);line-height:1.65;font-weight:430}
+body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .member-intro{font-size:var(--gtz-t-lead);line-height:1.65;font-weight:400}
 body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-board-heading h2{font-size:var(--gtz-t-section);line-height:1.24;letter-spacing:var(--gtz-t-track-heading)}
-body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card h3{font-size:var(--gtz-t-card);font-weight:720;line-height:1.4;letter-spacing:-.024em}
-body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card p{font-size:.875rem;line-height:1.65;font-weight:430}
-body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-controls label{font-size:var(--gtz-t-caption);line-height:1.4;font-weight:650;letter-spacing:0}
+body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card h3{font-size:var(--gtz-t-card);font-weight:700;line-height:1.4;letter-spacing:-.024em}
+body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card p{font-size:.875rem;line-height:1.65;font-weight:400}
+body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-controls label{font-size:var(--gtz-t-caption);line-height:1.4;font-weight:700;letter-spacing:0}
 body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card-top{font-size:var(--gtz-t-caption);line-height:1.5}
 body #main :is(.radar-count,.radar-updated,.radar-card-top time,#tray-count,#draw-date,#dex-result-count,.dex-tile-no,#dex-dial-number,.news-card-info time,.story-step){font-variant-numeric:tabular-nums}
-body .news-detail h2,body :is(.catalog-dialog-grid,.edition-dialog-content,.detail-copy) h2{font-family:var(--type-sans);font-size:var(--gtz-t-section);font-weight:750;line-height:1.23;letter-spacing:var(--gtz-t-track-heading)}
+body .news-detail h2,body :is(.catalog-dialog-grid,.edition-dialog-content,.detail-copy) h2{font-family:var(--type-sans);font-size:var(--gtz-t-section);font-weight:700;line-height:1.23;letter-spacing:var(--gtz-t-track-heading)}
 body .news-body{max-inline-size:var(--gtz-t-measure);line-height:1.78;font-size:var(--gtz-t-body)}
 /* License form: reading/UI type only. Printed/issued card and document titles stay intentional. */
-body.license-page:not(.has-license):not(.license-wallet-view) #main .license-panel .license-label{font-family:var(--type-sans);font-size:.875rem;font-weight:650;line-height:1.5;letter-spacing:-.012em}
+body.license-page:not(.has-license):not(.license-wallet-view) #main .license-panel .license-label{font-family:var(--type-sans);font-size:.875rem;font-weight:700;line-height:1.5;letter-spacing:-.012em}
 body.license-page:not(.license-wallet-view) #main .license-panel :is(.license-oath-clause,.license-oath-note,.license-oath-intro){font-family:var(--type-sans);line-height:1.6;letter-spacing:var(--gtz-t-track-body)}
-body.license-page:not(.license-wallet-view) #main .license-panel :is(.license-primary,.license-secondary,.license-link){font-family:var(--type-sans);font-weight:650;line-height:1.4}
-body .license-save-dialog h2{font-family:var(--type-sans);font-size:var(--gtz-t-sub);font-weight:720;line-height:1.35}
-body .control-dock .control-menu .control-panel-label{font-size:var(--gtz-t-label);font-weight:720;line-height:1.45;letter-spacing:.09em}
-body .control-dock .control-menu .control-menu-links>:is(a,button),body>.gtz-rescue-menu>nav>a{font-family:var(--type-sans);font-size:.8125rem;font-weight:650;line-height:1.35;letter-spacing:-.01em}
-body :is(.control-result strong,.control-contact-links a,.control-contact-links button){font-family:var(--type-sans);font-size:.875rem;font-weight:650;line-height:1.4}
+body.license-page:not(.license-wallet-view) #main .license-panel :is(.license-primary,.license-secondary,.license-link){font-family:var(--type-sans);font-weight:700;line-height:1.4}
+body .license-save-dialog h2{font-family:var(--type-sans);font-size:var(--gtz-t-sub);font-weight:700;line-height:1.35}
+body .control-dock .control-menu .control-panel-label{font-size:var(--gtz-t-label);font-weight:700;line-height:1.45;letter-spacing:.09em}
+body .control-dock .control-menu .control-menu-links>:is(a,button),body>.gtz-rescue-menu>nav>a{font-family:var(--type-sans);font-size:.8125rem;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+body :is(.control-result strong,.control-contact-links a,.control-contact-links button){font-family:var(--type-sans);font-size:.875rem;font-weight:700;line-height:1.4}
 body :is(.control-menu-subtitle,.control-result span){line-height:1.4;letter-spacing:0}
 body footer{font-family:var(--type-sans);line-height:1.6;letter-spacing:0}
 /* Mobile: preserve responsive layouts; no forced fixed width or clipping. */

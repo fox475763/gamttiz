@@ -1135,7 +1135,7 @@ const walletMedia=matchMedia('(max-width: 900px)');
       function value(text,x,y,maxWidth,size){
         ctx.fillStyle='#ffe09a';ctx.textAlign='right';ctx.textBaseline='alphabetic';
         text=String(text||'');let fontSize=size;
-        do{ctx.font='600 '+fontSize+'px "Wanted Sans Variable","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",Arial,sans-serif';fontSize--;}while(fontSize>20&&ctx.measureText(text).width>maxWidth);
+        do{ctx.font='600 '+fontSize+'px "LINE Seed KR","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",Arial,sans-serif';fontSize--;}while(fontSize>20&&ctx.measureText(text).width>maxWidth);
         ctx.fillText(text,x,y,maxWidth);
       }
       value(data.name,950,1071-CROP_Y,633,46);
@@ -1149,7 +1149,7 @@ const walletMedia=matchMedia('(max-width: 900px)');
       }
       ctx.fillStyle='#ffe09a';ctx.textAlign='left';ctx.textBaseline='alphabetic';
       ctx.font='42px Georgia,"Times New Roman",serif';ctx.fillText('Date of Issue:',129,1401);
-      ctx.font='600 39px "Wanted Sans Variable",Arial,sans-serif';ctx.fillText(date,129,1460,545);
+      ctx.font='600 39px "LINE Seed KR",Arial,sans-serif';ctx.fillText(date,129,1460,545);
       ctx.font='500 23px Arial,sans-serif';ctx.fillText('SCAN TO OPEN MY ID',129,1547,545);
       const module=6,quiet=4,x=704,y=1340,size=(qrMatrix.length+quiet*2)*module;
       ctx.fillStyle='#f5d578';ctx.fillRect(x,y,size,size);ctx.fillStyle='#780708';

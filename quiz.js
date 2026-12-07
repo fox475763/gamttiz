@@ -195,8 +195,8 @@ async function quizImageBlob(index){
   ctx.fillStyle='#fff';ctx.font='700 58px GamttizEN,sans-serif';ctx.fillText('GAMTTIZ',70,112);
   ctx.fillStyle='#ffcf54';ctx.font='700 23px GamttizEN,sans-serif';ctx.fillText('French Fry Lovers',72,150);
   ctx.textAlign='right';ctx.fillStyle='#ffe4ac';ctx.font='700 23px GamttizEN,sans-serif';ctx.fillText('MY FRY STYLE / 16',1010,108);ctx.textAlign='left';
-  ctx.fillStyle='#fff0d6';ctx.font='700 31px "Wanted Sans Variable",sans-serif';ctx.fillText('내 감튀 취향을 닮은 친구',72,244);
-  ctx.fillStyle='#fff';ctx.font=`800 ${products[index].name.length>8?75:102}px "Wanted Sans Variable",sans-serif`;ctx.fillText(products[index].name,68,358,940);
+  ctx.fillStyle='#fff0d6';ctx.font='700 31px "LINE Seed KR",sans-serif';ctx.fillText('내 감튀 취향을 닮은 친구',72,244);
+  ctx.fillStyle='#fff';ctx.font=`800 ${products[index].name.length>8?75:102}px "LINE Seed KR",sans-serif`;ctx.fillText(products[index].name,68,358,940);
   ctx.fillStyle='#ffcc45';ctx.font='700 39px GamttizEN,sans-serif';ctx.fillText(profile.type,73,426,920);
   ctx.fillStyle='#fffdf6';ctx.beginPath();ctx.roundRect(72,484,936,650,42);ctx.fill();
   ctx.fillStyle='#fff2cc';ctx.beginPath();ctx.arc(540,800,285,0,Math.PI*2);ctx.fill();
@@ -204,13 +204,13 @@ async function quizImageBlob(index){
   ctx.drawImage(art,540-w/2,800-h/2,w,h);
   ctx.fillStyle='#fff';ctx.font='700 29px GamttizEN,sans-serif';ctx.fillText('SMALL FRIES, BIG PERSONALITY',72,1181);
   ctx.fillStyle='#bb2d29';ctx.font='800 29px GamttizEN,sans-serif';ctx.fillText('01 / WHY YOU MATCH',72,1300);
-  ctx.fillStyle='#30241d';ctx.font='700 39px "Wanted Sans Variable",sans-serif';ctx.fillText('우리가 닮은 이유',72,1360);
-  ctx.fillStyle='#58483a';ctx.font='500 29px "Wanted Sans Variable",sans-serif';quizWrap(ctx,profile.similar,72,1418,930,44,4);
+  ctx.fillStyle='#30241d';ctx.font='700 39px "LINE Seed KR",sans-serif';ctx.fillText('우리가 닮은 이유',72,1360);
+  ctx.fillStyle='#58483a';ctx.font='500 29px "LINE Seed KR",sans-serif';quizWrap(ctx,profile.similar,72,1418,930,44,4);
   ctx.fillStyle='#f8e9c6';ctx.beginPath();ctx.roundRect(62,1560,956,258,28);ctx.fill();
   ctx.fillStyle='#bd3329';ctx.font='800 27px GamttizEN,sans-serif';ctx.fillText('02 / YOUR FRY FRIENDS',89,1613);
-  ctx.fillStyle='#382820';ctx.font='700 33px "Wanted Sans Variable",sans-serif';ctx.fillText('잘 어울리는 '+products[profile.pair].name,90,1684,900);
+  ctx.fillStyle='#382820';ctx.font='700 33px "LINE Seed KR",sans-serif';ctx.fillText('잘 어울리는 '+products[profile.pair].name,90,1684,900);
   ctx.fillText('힘이 되는 '+products[profile.helper].name,90,1746,900);
-  ctx.fillStyle='#a34c36';ctx.font='600 22px "Wanted Sans Variable",sans-serif';ctx.fillText('10가지 감튀 취향으로 찾은 나의 감띠',72,1883);
+  ctx.fillStyle='#a34c36';ctx.font='600 22px "LINE Seed KR",sans-serif';ctx.fillText('10가지 감튀 취향으로 찾은 나의 감띠',72,1883);
   ctx.textAlign='right';ctx.fillStyle='#bd3329';ctx.font='700 23px GamttizEN,sans-serif';ctx.fillText('@gamttiz_official',1007,1883);ctx.textAlign='left';
   return new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
 }

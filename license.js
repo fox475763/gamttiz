@@ -115,7 +115,7 @@
   function drawValue(ctx, value, x, y, maxWidth, fontSize) {
     ctx.fillStyle = '#ffe09a'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
     let size = fontSize;
-    do { ctx.font = `600 ${size}px "Wanted Sans Variable", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif`; size--; } while (size > 20 && ctx.measureText(value).width > maxWidth);
+    do { ctx.font = `600 ${size}px "LINE Seed KR", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif`; size--; } while (size > 20 && ctx.measureText(value).width > maxWidth);
     ctx.fillText(value,x,y,maxWidth);
   }
   // QR Model 2, error correction M; encodes the public MY ID page only.
@@ -177,7 +177,7 @@
     drawValue(ctx,member,950,1400-CROP_Y,530,34);
     ctx.fillStyle='#ffe09a';ctx.textAlign='left';ctx.textBaseline='alphabetic';
     ctx.font='42px Georgia, "Times New Roman", serif';ctx.fillText('Date of Issue:',129,1401);
-    ctx.font='600 39px "Wanted Sans Variable", Arial, sans-serif';ctx.fillText(issuedDate(issuedAt),129,1460,545);
+    ctx.font='600 39px "LINE Seed KR", Arial, sans-serif';ctx.fillText(issuedDate(issuedAt),129,1460,545);
     ctx.font='500 23px Arial, sans-serif';ctx.fillText('SCAN TO OPEN MY ID',129,1547,545);
     drawQr(ctx);
   }
@@ -609,7 +609,7 @@
     frontImage=f;backImage=b;
     drawTemplate(fctx,frontImage);drawTemplate(bctx,backImage);ready=true;viewEdit(!record);
     // Font fetching must never delay the artwork or prevent the card appearing.
-    try{document.fonts.load('600 46px "Wanted Sans Variable"').then(()=>{fontRevision++;render();}).catch(()=>{});}catch{}
+    try{document.fonts.load('600 46px "LINE Seed KR"').then(()=>{fontRevision++;render();}).catch(()=>{});}catch{}
   }).catch(()=>status('카드 이미지를 불러오지 못했어요. 잠시 후 다시 접속해주세요.'));
 })();
 

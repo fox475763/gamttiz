@@ -3,7 +3,7 @@
    Loaded last on every page to normalize legacy page-specific styles. */
 
 :root {
-  --type-sans: "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --type-sans: "LINE Seed KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --type-body-tracking: -.012em;
   --type-heading-tracking: -.032em;
   --type-small-tracking: .005em;

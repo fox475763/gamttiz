@@ -1,4 +1,9 @@
-@font-face{font-family:"Wanted Sans Variable";src:url("assets/fonts/wanted-sans-variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-body,button,input,select,textarea{font-family:"Wanted Sans Variable","Malgun Gothic",sans-serif}
-h2,h3,.card-label,.detail-copy h2,.note-card summary strong,.project-ideas h3,.project-facts dd{font-family:"Wanted Sans Variable","Malgun Gothic",sans-serif}
-h2,h3{letter-spacing:-.045em}
+/* LINE Seed KR — LY Corporation; SIL Open Font License 1.1.
+ * Webfonts via Noonnu (version-pinned jsDelivr); see assets/fonts/OFL-LINESeedKR.txt.
+ * Three real static weights: Thin, Regular, Bold. No variable font is implied. */
+@font-face{font-family:"LINE Seed KR";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_11-01@1.0/LINESeedKR-Th.woff2") format("woff2");font-style:normal;font-weight:100;font-display:swap}
+@font-face{font-family:"LINE Seed KR";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_11-01@1.0/LINESeedKR-Rg.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"LINE Seed KR";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_11-01@1.0/LINESeedKR-Bd.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+body,button,input,select,textarea{font-family:"LINE Seed KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h2,h3,.card-label,.detail-copy h2,.note-card summary strong,.project-ideas h3,.project-facts dd{font-family:"LINE Seed KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h2,h3{letter-spacing:-.035em}
