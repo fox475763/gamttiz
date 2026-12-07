@@ -90,6 +90,14 @@ body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link:hover{border-colo
   body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:4px}
   body.home-cinema #main>.hero.hero-dock-opening .hero-dock-link{min-height:32px}
 }
+/* Opening scene only: remove the decorative bottom fries, retain dots and later scenes. */
+body.home-cinema:not(.home-native-touch):is([data-home-scene="0"],:not([data-home-scene])) .home-ambient::before{
+  opacity:0!important;animation:none!important;
+}
+body.home-cinema.home-native-touch .home-ambient .stage-color-layer[data-stage-hero]::before,
+body.home-cinema #main>.hero.hero-dock-opening::before{
+  content:none!important;display:none!important;animation:none!important;
+}
 @media(prefers-reduced-motion:reduce){.hero-dock-friend{will-change:auto!important}}
 </style>
 </head>
