@@ -146,3 +146,205 @@ body footer{font-family:var(--type-sans);line-height:1.6;letter-spacing:0}
 @media(max-width:700px) and (max-height:680px){
   body.home-cinema.home-fullpage #main>section:not(.hero){--gtz-t-display:clamp(1.75rem,7.8vw,2.5rem);--gtz-t-section:clamp(1.5rem,6.5vw,2rem)}
 }
+
+/* ===== LINE Seed optical layout / desktop-first edition =====
+   Desktop: 12-column reference, 24px gutters, 4px baseline rhythm.
+   Responsive overrides below are deliberately separate from desktop.
+   No changes to artwork, fullpage JS, dock transforms or wallet/card geometry. */
+:root{
+  --gtz-layout-max:1440px;
+  --gtz-layout-edge:clamp(40px,5vw,96px);
+  --gtz-layout-gap:24px;
+  --gtz-type-title-tracking:-.036em;
+  --gtz-type-section-tracking:-.028em;
+  --gtz-type-reading-tracking:-.006em;
+  --gtz-type-ui-tracking:-.008em;
+  --gtz-type-prose:38rem;
+  --gtz-type-copy:31rem;
+  --gtz-rhythm:4px;
+  --gtz-t-track-display:var(--gtz-type-title-tracking);
+  --gtz-t-track-heading:var(--gtz-type-section-tracking);
+  --gtz-t-track-body:var(--gtz-type-reading-tracking);
+}
+body{font-weight:400;line-height:1.7;font-kerning:normal}
+body:not(.license-page) #main :is(h1,h2,h3,h4):not(.hero-film){font-weight:700;font-kerning:normal}
+body:not(.license-page) #main :is(.clean-lead,.member-intro,.quiz-story,.quiz-reason,.news-body,.hub-grid p){font-weight:400}
+body:not(.license-page) #main :is(.eyebrow,.clean-kicker,.fx-kicker,.member-kicker,.radar-kicker,.hub-index){font-weight:700;letter-spacing:.075em;line-height:1.45}
+body :is(.header,.experience-header) nav[aria-label="주 메뉴"] a{font-size:13px;font-weight:700;line-height:1.4;letter-spacing:var(--gtz-type-ui-tracking)}
+body .control-dock .control-menu .control-menu-links>:is(a,button),body>.gtz-rescue-menu>nav>a{font-weight:700;letter-spacing:var(--gtz-type-ui-tracking);line-height:1.4}
+body :is(.control-menu-subtitle,.control-result span){font-weight:400;line-height:1.45}
+body #main :is(.quiz-option,.member-btn,.draw-replay,.download-combo,.catalog-jump,.text-button,.hub-action){font-weight:700;letter-spacing:var(--gtz-type-ui-tracking)}
+body .news-body{max-inline-size:var(--gtz-type-prose);line-height:1.8}
+body .news-body p{margin-block:0 1.25em}
+body :is(.detail-copy,.catalog-dialog-grid,.edition-dialog-content) p{font-size:var(--gtz-t-body);line-height:1.7;letter-spacing:var(--gtz-type-reading-tracking)}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-family:var(--type-sans);font-weight:700;letter-spacing:.008em;line-height:1.35}
+body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-size:10px;font-weight:400;line-height:12px;letter-spacing:.01em}
+/* Main desktop canvas: comfortable reading measure and optical alignment. */
+@media(min-width:901px){
+  :root{
+    --gtz-t-display:clamp(3.25rem,4.55vw,4.75rem);
+    --gtz-t-section:clamp(2.125rem,3.2vw,3.375rem);
+    --gtz-t-sub:clamp(1.375rem,1.75vw,1.75rem);
+    --gtz-t-card:clamp(1.125rem,1.35vw,1.375rem);
+    --gtz-t-lead:clamp(1.0625rem,1.25vw,1.1875rem);
+    --gtz-t-body:1rem;--gtz-t-small:.875rem;--gtz-t-caption:.75rem;--gtz-t-label:.75rem;
+    --gtz-t-space-3:16px;--gtz-t-space-4:20px;--gtz-t-space-5:28px;--gtz-t-space-6:40px;
+  }
+  body:not(.home-cinema):not(.license-page) #main :is(.experience-intro,.play-hub,.fx-heading,.news-hero,.dex-masthead-title) h1,
+  body:not(.home-cinema):not(.license-page) #main :is(.member-hub,.member-locked,.member-tool) h1{
+    line-height:1.13;letter-spacing:var(--gtz-type-title-tracking);
+  }
+  body:not(.home-cinema):not(.license-page) #main :is(.experience-intro,.play-hub,.fx-heading,.news-hero,.dex-masthead-title)>p:last-child{max-width:var(--gtz-type-prose);line-height:1.65}
+  /* The common edge is shared by home chapters and the project/product spreads. */
+  body.home-cinema:not(.edition-page) #main{--ed-gutter:var(--gtz-layout-edge);--ed-gap:var(--gtz-layout-gap);--ed-width:var(--gtz-layout-max)}
+  body.home-cinema.home-fullpage:not(.edition-page) #main>.home-scene:not(.hero){
+    max-width:calc(var(--gtz-layout-max) + var(--gtz-layout-edge)*2);padding-inline:var(--gtz-layout-edge);
+  }
+  body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.story-copy h2,.holder-copy h2,.home-license-copy h2,.section-heading h2,.radar-preview-heading h2,.home-news-feed-head h2,.home-news h2,.home-contact h2,.social h2){
+    font-size:var(--gtz-t-section);line-height:1.19;letter-spacing:var(--gtz-type-section-tracking);font-weight:700;
+  }
+  body.home-cinema.home-fullpage:not(.edition-page) #main .story-row:not(.reverse){
+    grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4vw,64px);align-items:center;
+  }
+  body.home-cinema.home-fullpage:not(.edition-page) #main .story-row.reverse{
+    grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4vw,64px);align-items:center;
+  }
+  body.home-cinema.home-fullpage:not(.edition-page) #main .story-row .story-copy{display:block;min-width:0;max-width:var(--gtz-type-copy);text-align:left;align-self:center}
+  body.home-cinema.home-fullpage:not(.edition-page) #main .story-row .story-copy>p:not(.eyebrow),
+  body.home-cinema.home-fullpage:not(.edition-page) #main :is(.holder-copy,.home-license-copy,.home-package-copy)>p:not(.eyebrow){
+    max-width:var(--gtz-type-copy);font-size:var(--gtz-t-lead);line-height:1.64;margin-block:16px 0;text-align:left;
+  }
+  body.home-cinema:not(.edition-page) #main .numbered-story-title{gap:16px;align-items:baseline}
+  body.home-cinema:not(.edition-page) #main .numbered-story-title .story-step{font-size:.52em;line-height:1.2;font-weight:700;letter-spacing:-.015em;margin:0}
+  body.home-cinema:not(.edition-page) #main .numbered-story-title>span:last-child{flex:1;min-width:0;text-wrap:balance}
+  body.home-cinema.home-fullpage:not(.edition-page) #main :is(.story-copy .text-button,.holder-copy .button,.home-package-copy .catalog-jump){margin-top:24px}
+  body.home-cinema:not(.edition-page) #main>:not(.hero) :is(.section-heading,.radar-preview-heading){
+    grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 40px;align-items:end;margin-block:0 32px;
+  }
+  body.home-cinema:not(.edition-page) #main .section-heading>p{max-width:28rem;font-size:var(--gtz-t-lead);line-height:1.65;text-align:left}
+  body.home-cinema:not(.edition-page) #main #experiences .section-heading h2,
+  body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-head h2{font-size:var(--gtz-t-section);font-weight:700;line-height:1.19;letter-spacing:var(--gtz-type-section-tracking)}
+  body.home-cinema:not(.edition-page) #main #experiences .experience-links{gap:var(--gtz-layout-gap)}
+  body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>strong{font-size:var(--gtz-t-sub);line-height:1.3;letter-spacing:-.02em}
+  body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>small{font-size:var(--gtz-t-small);line-height:1.6}
+  body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-copy h3{font-size:var(--gtz-t-card);line-height:1.35;letter-spacing:-.02em}
+  body.home-cinema:not(.edition-page) #main>.home-contact{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+  /* Opening is a deliberate full-bleed exception, with fixed text-to-dock rhythm. */
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:clamp(8px,1.4vh,20px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-wordmark{font-size:clamp(52px,5.3vw,86px);letter-spacing:.025em;line-height:1}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-size:clamp(16px,1.35vw,21px);margin-top:12px}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-scroll-cue{margin-top:4px}
+  /* Editorial spread: 5 + 7 columns, consistent caption and gallery rhythm. */
+  body.edition-page{--edition-gutter:var(--gtz-layout-edge)}
+  body.edition-page.home-fullpage #main>.clean-scene{width:min(calc(100% - 2 * var(--edition-gutter)),var(--gtz-layout-max));padding-block:24px 48px}
+  body.edition-page #main>.clean-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,4vw,64px);align-items:center}
+  body.edition-page #main .clean-copy{max-width:var(--gtz-type-copy);min-width:0}
+  body.edition-page #main .clean-heading{max-width:52rem;margin-block:0 28px}
+  body.edition-page #main .clean-scene h1{line-height:1.13;letter-spacing:var(--gtz-type-title-tracking)}
+  body.edition-page #main .clean-scene h2{line-height:1.2;letter-spacing:var(--gtz-type-section-tracking)}
+  body.edition-page #main .clean-scene .clean-lead{max-width:var(--gtz-type-copy);line-height:1.67}
+  body.edition-page #main .clean-heading .clean-lead{max-width:var(--gtz-type-prose)}
+  body.edition-page #main .clean-scene :is(.clean-copy,.clean-heading)>:is(h1,h2){margin-bottom:16px}
+  body.edition-page #main :is(.clean-examples,.clean-box-grid,.clean-package-grid){gap:var(--gtz-layout-gap)}
+  body.edition-page #main :is(.clean-examples,.clean-box-grid,.clean-package-grid,.clean-goods) figcaption{font-size:13px;font-weight:400;line-height:1.5}
+  body.edition-page #main .clean-examples figcaption strong{font-size:var(--gtz-t-card);font-weight:700;line-height:1.3}
+  body.edition-page #main .clean-contact-list a{font-size:16px;line-height:1.5;padding-block:16px}
+  /* Collection and activities share the same reading edge, not the same interactive grid. */
+  body.dex-page #main.fx-main,body.daily-page #main.fx-main{max-width:calc(var(--gtz-layout-max) + 2 * var(--gtz-layout-edge));padding-inline:var(--gtz-layout-edge)}
+  body.dex-page #main .dex-masthead{padding-block:40px 32px}
+  body.dex-page #main .dex-toolbar{gap:16px 24px;padding:16px 24px;margin-bottom:24px}
+  body.dex-page #main .dex-index-title h2{font-size:var(--gtz-t-sub);line-height:1.25}
+  body.daily-page #main .daily-layout{gap:32px}
+  body.daily-page #main .draw-machine h2{font-size:var(--gtz-t-sub);line-height:1.3}
+  body.play-page #main .play-hub{width:min(calc(100% - 2 * var(--gtz-layout-edge)),var(--gtz-layout-max));max-width:var(--gtz-layout-max);padding-block:clamp(56px,7vh,88px) 80px}
+  body.play-page #main .play-hub .hub-grid{gap:24px;margin-top:40px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.play-page #main .play-hub .hub-grid>a{padding:clamp(24px,2.4vw,36px);gap:20px}
+  body.play-page #main .hub-card-title h2{line-height:1.3;letter-spacing:-.02em}
+  body.experience-page #main .experience-intro{padding-inline:max(var(--gtz-layout-edge),calc((100vw - var(--gtz-layout-max))/2));padding-block:48px 40px}
+  body.experience-page #main :is(.fry-quiz,.playground,.notebook) .section-heading{margin-bottom:28px}
+  body.experience-page #main .quiz-question{font-size:var(--gtz-t-sub);line-height:1.38;letter-spacing:-.02em}
+  body.experience-page #main .quiz-option{font-size:16px;line-height:1.5}
+  /* Notice and Member: left-aligned hierarchy; metadata stays secondary. */
+  body:not(.home-cinema) #main.news-page :is(.news-hero,.news-list-section){padding-inline:max(var(--gtz-layout-edge),calc((100vw - var(--gtz-layout-max))/2))}
+  body #main.news-page .news-hero h1{max-width:16ch;line-height:1.12}
+  body #main.news-page .news-list-head{gap:24px;margin-bottom:24px}
+  body #main.news-page .news-card-info h3{font-size:var(--gtz-t-card);line-height:1.4;letter-spacing:-.02em}
+  body.member-page #main .member-hub-head{gap:32px;margin-bottom:40px}
+  body.member-page #main .member-tile h2{font-size:var(--gtz-t-sub);line-height:1.3;letter-spacing:-.02em}
+  body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card h3{font-size:var(--gtz-t-card);line-height:1.4;letter-spacing:-.02em}
+  body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card p{font-size:15px;line-height:1.65}
+  /* Issuance form only: preserve the official stationery and card proportions. */
+  body.license-page:not(.has-license):not(.license-wallet-view) #main .license-panel .license-label{font-size:14px;line-height:1.5;font-weight:700}
+  body.license-page:not(.has-license):not(.license-wallet-view) #main .license-application-head{padding-bottom:24px;margin-bottom:28px}
+}
+@media(min-width:1200px){
+  body.edition-page #main .clean-gallery{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 16px}
+}
+/* Short desktop screens: fit the scene without relying on excess whitespace. */
+@media(min-width:901px) and (max-height:760px){
+  body.home-cinema.home-fullpage #main>section:not(.hero){
+    --gtz-t-display:clamp(2.5rem,3.9vw,3.75rem);--gtz-t-section:clamp(1.875rem,2.9vw,2.75rem);
+    --gtz-t-sub:1.375rem;--gtz-t-lead:1rem;--gtz-t-space-3:12px;--gtz-t-space-4:12px;
+  }
+  body.home-cinema:not(.edition-page) #main>:not(.hero) :is(.section-heading,.radar-preview-heading){margin-bottom:20px}
+  body.home-cinema.home-fullpage:not(.edition-page) #main :is(.story-copy,.holder-copy)>p:not(.eyebrow){margin-top:12px;line-height:1.58}
+  body.edition-page.home-fullpage #main>.clean-scene{padding-block:12px 32px}
+  body.edition-page #main .clean-heading{margin-bottom:16px}
+  body.edition-page #main .clean-scene .clean-lead{line-height:1.6}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-wordmark{font-size:clamp(44px,7.5vh,68px)}
+}
+/* Independent tablet and phone hierarchy: not a scaled-down desktop. */
+@media(max-width:900px){
+  :root{
+    --gtz-layout-edge:clamp(20px,4vw,36px);--gtz-layout-gap:20px;
+    --gtz-t-display:clamp(2.25rem,6.5vw,3.25rem);--gtz-t-section:clamp(1.75rem,4.8vw,2.375rem);
+    --gtz-t-sub:1.375rem;--gtz-t-card:1.125rem;--gtz-t-lead:1rem;--gtz-t-body:.9375rem;
+    --gtz-t-small:.8125rem;--gtz-t-caption:.75rem;--gtz-t-label:.6875rem;
+    --gtz-t-space-3:12px;--gtz-t-space-4:16px;--gtz-t-space-5:24px;--gtz-t-space-6:32px;
+    --gtz-type-title-tracking:-.027em;--gtz-type-section-tracking:-.02em;
+  }
+  body :is(.header,.experience-header) nav[aria-label="주 메뉴"] a{font-size:12px}
+  body.home-cinema:not(.edition-page) #main .numbered-story-title .story-step{font-size:.6em;line-height:1.25;font-weight:700;margin-top:.12em}
+  body.home-cinema:not(.edition-page) #main .numbered-story-title{gap:12px}
+  body.edition-page #main .clean-scene .clean-lead{line-height:1.62}
+  body.play-page #main .hub-card-title h2{line-height:1.32}
+  body #main.news-page .news-hero h1{line-height:1.17}
+}
+@media(max-width:700px){
+  :root{
+    --gtz-layout-edge:clamp(16px,5vw,24px);--gtz-layout-gap:16px;
+    --gtz-t-display:clamp(2rem,8.4vw,2.75rem);--gtz-t-section:clamp(1.625rem,6.6vw,2.125rem);
+    --gtz-t-sub:1.25rem;--gtz-t-card:1.0625rem;--gtz-t-lead:.9375rem;--gtz-t-body:.9375rem;
+    --gtz-type-title-tracking:-.022em;--gtz-type-section-tracking:-.018em;
+  }
+  body.home-cinema:not(.edition-page) #main>section:not(.hero) :is(.story-copy h2,.holder-copy h2,.home-license-copy h2,.section-heading h2,.radar-preview-heading h2,.home-news h2,.home-contact h2,.social h2){font-size:var(--gtz-t-section);line-height:1.23;letter-spacing:var(--gtz-type-section-tracking)}
+  body.home-cinema:not(.edition-page) #main #experiences .section-heading h2,
+  body.home-cinema:not(.edition-page) #main #home-notice .home-news-feed-head h2{font-size:var(--gtz-t-section);line-height:1.23;letter-spacing:var(--gtz-type-section-tracking)}
+  body.home-cinema:not(.edition-page) #main :is(.story-copy,.holder-copy,.home-license-copy,.home-package-copy)>p:not(.eyebrow){line-height:1.62;max-width:34ch;margin-block:12px 0}
+  body.home-cinema:not(.edition-page) #main .section-heading>p{margin-top:10px;line-height:1.6}
+  body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>strong{font-size:18px;line-height:1.35}
+  body.home-cinema:not(.edition-page) #main #experiences .experience-links>a>small{font-size:13px;line-height:1.5}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:clamp(5px,1.25svh,12px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-wordmark{font-size:clamp(36px,10vw,56px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-size:15px;margin-top:8px;line-height:1.35}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-name{font-size:10px}
+  body.edition-page #main .clean-scene h1{line-height:1.16}
+  body.edition-page #main .clean-scene h2{line-height:1.23}
+  body.edition-page #main .clean-scene :is(.clean-copy,.clean-heading)>:is(h1,h2){margin-bottom:12px}
+  body.edition-page #main .clean-scene .clean-lead{line-height:1.65}
+  body.play-page #main .play-hub .hub-grid>a{padding:20px;gap:14px}
+  body.experience-page #main .quiz-option{font-size:15px;line-height:1.5}
+  body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card h3{font-size:17px;line-height:1.4}
+  body.member-page #main .radar-tool[data-member-view="radar"]:not([hidden]) .radar-card p{font-size:14px;line-height:1.65}
+  body.license-page:not(.has-license):not(.license-wallet-view) #main .license-application-head{padding-bottom:20px;margin-bottom:24px}
+}
+@media(max-width:700px) and (max-height:680px){
+  body.home-cinema.home-fullpage #main>section:not(.hero){--gtz-t-display:clamp(1.75rem,7.8vw,2.5rem);--gtz-t-section:clamp(1.5rem,6.2vw,2rem);--gtz-t-sub:1.125rem}
+  body.home-cinema:not(.edition-page) #main :is(.story-copy,.holder-copy,.home-license-copy,.home-package-copy)>p:not(.eyebrow){margin-top:8px;line-height:1.55;font-size:14px}
+  body.edition-page #main .clean-scene .clean-lead{line-height:1.55;font-size:14px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-wordmark{font-size:clamp(26px,7vh,43px)}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-brand p{font-size:12px;margin-top:3px}
+  body.home-cinema #main>.hero.hero-dock-opening .hero-dock-content{gap:4px}
+}
