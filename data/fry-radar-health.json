@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-09T17:23:31.777Z",
+  "checkedAt": "2026-12-10T14:35:08.305Z",
   "schedule": "Daily 09:17 KST; recovery at 12:47 KST if needed; GitHub scheduling may be delayed",
   "news": {
     "lookbackDays": 14,
     "feedsSucceeded": 193,
     "failedFeeds": 0,
-    "newsCandidates": 670,
-    "googleCandidates": 1038,
-    "newVerified": 9,
+    "newsCandidates": 697,
+    "googleCandidates": 1057,
+    "newVerified": 20,
     "availableQueries": 168,
     "attemptedBingQueries": 168,
     "attemptedGoogleQueries": 25,
@@ -229,7 +229,7 @@
         "blockedDetail": 0,
         "duplicate": 1
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.lotteeatz.com/event/main/",
       "fallbackQueries": [
         "롯데리아 포테이토",
@@ -238,6 +238,10 @@
         "롯데리아 양념감자 신메뉴"
       ],
       "fallbackArticles": [
+        "https://www.msn.com/ko-kr/%EC%9D%8C%EC%8B%9D-%EB%B0%8F-%EC%9D%8C%EB%A3%8C/%EC%84%B8%EA%B3%84-%EC%9A%94%EB%A6%AC/%EC%98%A4%EB%8A%98%EC%9D%98-%EC%96%B8%EB%B0%95%EC%8B%B1-%EC%B9%B4%EC%8A%A4-%EC%98%AC%EC%A0%9C%EB%A1%9C-%EB%9D%BC%EC%9E%84-%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84-%EC%8A%A4%EB%85%B8%EC%9A%B0%EC%B9%98%EC%A6%88-%EC%96%91%EB%85%90%EA%B0%90%EC%9E%90-%E5%A4%96/ar-AA2jgf7Q",
+        "https://www.joseilbo.com/news/htmls/2026/12/20261210581482.html",
+        "https://www.finomy.com/news/articleView.html?idxno=269566",
+        "https://www.msn.com/ko-kr/%EC%9D%8C%EC%8B%9D-%EB%B0%8F-%EC%9D%8C%EB%A3%8C/%EC%9D%BC%EB%B0%98/%EC%99%B8%EC%8B%9D%EC%97%85%EA%B3%84-%EC%97%B0%EB%A7%90-%ED%8A%B9%EC%88%98-%EC%9E%A1%EB%8A%94%EB%8B%A4-%EC%8B%9C%EC%A6%8C-%ED%95%9C%EC%A0%95-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%84%A0%EB%B4%AC/ar-AA2jePBC",
         "https://www.shinailbo.co.kr/news/articleView.html?idxno=5090576",
         "https://www.lotteeatz.com/event/main/selectEvent/18566",
         "https://www.lotteeatz.com/event/main/selectEvent/18403",
@@ -262,7 +266,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.mcdonalds.co.kr/kor/promotion/detail.do?seq=404",
       "indexedCandidates": 0,
       "browserFallback": true,
@@ -300,7 +304,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://pf.kakao.com/_xcBxnxah",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -374,7 +378,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.frankburger.co.kr/board/index.php?board=event_01&tab=3&type=list",
       "fallbackQueries": [
         "프랭크버거 감자튀김",
@@ -402,7 +406,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.shinsegaefood.com/company/pr/news_list.sf?pagging=2",
       "fallbackQueries": [
         "노브랜드버거 감자튀김",
@@ -426,13 +430,13 @@
         "fetch failed"
       ],
       "excluded": {
-        "unrelated": 6,
+        "unrelated": 7,
         "oldOrUnknownDate": 0,
         "ended": 0,
-        "blockedDetail": 18,
+        "blockedDetail": 17,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.smdnewsroom.co.kr/?s=%EC%89%90%EC%9D%B4%ED%81%AC%EC%89%91",
       "fallbackQueries": [
         "쉐이크쉑 감자튀김",
@@ -441,7 +445,7 @@
         "쉐이크쉑 프라이 신메뉴"
       ],
       "fallbackArticles": [],
-      "verifiedDetails": 6,
+      "verifiedDetails": 7,
       "remaining": 1
     },
     {
@@ -460,7 +464,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.fiveguys.co.kr/%EB%AA%A8%EB%93%A0-%EC%86%8C%EC%8B%9D-%EB%B3%B4%EA%B8%B0/",
       "fallbackQueries": [
         "파이브가이즈 감자튀김",
@@ -488,7 +492,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://pf.kakao.com/_feexixj",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -517,7 +521,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://pf.kakao.com/_AXkns",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -546,7 +550,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://www.kfckorea.com/promotion/promotionList/A801",
       "fallbackQueries": [
         "KFC 프라이 신메뉴",
@@ -576,7 +580,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-09T17:23:31.777Z",
+      "lastReachableAt": "2026-12-10T14:35:08.305Z",
       "collectionUrl": "https://popeyes.co.kr/event",
       "fallbackQueries": [
         "파파이스 케이준후라이",
@@ -594,20 +598,20 @@
     "reachable": 11,
     "detailCandidates": 91,
     "detailChecked": 90,
-    "detailVerified": 72,
+    "detailVerified": 73,
     "detailRemaining": 1,
     "newOfficial": 0,
     "photoEnriched": 0,
-    "stored": 12,
+    "stored": 16,
     "status": "partial"
   },
   "rechecks": {
-    "checked": 12,
+    "checked": 16,
     "changed": 0,
     "unavailable": 0,
-    "unconfirmed": 8
+    "unconfirmed": 12
   },
-  "lastCompletedAt": "2026-12-09T17:25:57.889Z",
+  "lastCompletedAt": "2026-12-10T14:37:38.561Z",
   "deduplication": {
     "removed": 14,
     "method": "cross-publisher content and campaign matching"
