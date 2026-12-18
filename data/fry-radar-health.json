@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-17T06:05:03.735Z",
+  "checkedAt": "2026-12-18T05:35:05.989Z",
   "schedule": "Daily 09:17 KST; recovery at 12:47 KST if needed; GitHub scheduling may be delayed",
   "news": {
     "lookbackDays": 14,
-    "feedsSucceeded": 193,
-    "failedFeeds": 0,
-    "newsCandidates": 691,
-    "googleCandidates": 1061,
-    "newVerified": 9,
+    "feedsSucceeded": 162,
+    "failedFeeds": 31,
+    "newsCandidates": 571,
+    "googleCandidates": 1059,
+    "newVerified": 8,
     "availableQueries": 168,
     "attemptedBingQueries": 168,
     "attemptedGoogleQueries": 25,
@@ -209,7 +209,108 @@
       "맘스터치 케이준양념감자",
       "맘스터치 무료 세트업 행사"
     ],
-    "failures": [],
+    "failures": [
+      {
+        "query": "감튀 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감튀 이벤트",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 이벤트",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "양념감자 신메뉴",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 굿즈",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감튀홀더 굿즈",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 콜라보",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 디핑소스",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "버거킹 감자튀김",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "파이브가이즈 감자튀김",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "롯데리아 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "맘스터치 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "노브랜드버거 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "파이브가이즈 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "파이브가이즈 감자튀김 종료 연장",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "파파이스 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "파파이스 감자튀김 종료 연장",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 1+1",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 쿠폰",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 기간 한정 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 배달 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 포장 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 멤버십 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 앱 쿠폰",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      },
+      {
+        "query": "감자튀김 사이드 세트 할인",
+        "reason": "RSS 형식이 아닌 응답입니다."
+      }
+    ],
     "note": "Google News RSS publisher redirects are not assumed to be canonical article URLs. All Bing terms are attempted each collection with bounded concurrency and transient-error retries."
   },
   "sources": [
@@ -268,7 +369,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.mcdonalds.co.kr/kor/promotion/detail.do?seq=404",
       "indexedCandidates": 0,
       "browserFallback": true,
@@ -306,7 +407,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://pf.kakao.com/_xcBxnxah",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -380,7 +481,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.frankburger.co.kr/board/index.php?board=event_01&tab=3&type=list",
       "fallbackQueries": [
         "프랭크버거 감자튀김",
@@ -408,7 +509,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.shinsegaefood.com/company/pr/news_list.sf?pagging=2",
       "fallbackQueries": [
         "노브랜드버거 감자튀김",
@@ -432,13 +533,13 @@
         "fetch failed"
       ],
       "excluded": {
-        "unrelated": 6,
+        "unrelated": 8,
         "oldOrUnknownDate": 0,
         "ended": 0,
-        "blockedDetail": 18,
+        "blockedDetail": 16,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.smdnewsroom.co.kr/?s=%EC%89%90%EC%9D%B4%ED%81%AC%EC%89%91",
       "fallbackQueries": [
         "쉐이크쉑 감자튀김",
@@ -447,7 +548,7 @@
         "쉐이크쉑 프라이 신메뉴"
       ],
       "fallbackArticles": [],
-      "verifiedDetails": 6,
+      "verifiedDetails": 8,
       "remaining": 2
     },
     {
@@ -466,7 +567,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.fiveguys.co.kr/%EB%AA%A8%EB%93%A0-%EC%86%8C%EC%8B%9D-%EB%B3%B4%EA%B8%B0/",
       "fallbackQueries": [
         "파이브가이즈 감자튀김",
@@ -494,7 +595,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://pf.kakao.com/_feexixj",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -523,7 +624,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://pf.kakao.com/_AXkns",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -540,19 +641,19 @@
       "brand": "KFC",
       "url": "https://www.kfckorea.com/promotion/promotionList/A801",
       "reachable": true,
-      "candidates": 8,
-      "checked": 8,
+      "candidates": 9,
+      "checked": 9,
       "added": 0,
       "relevant": 0,
       "errors": [],
       "excluded": {
-        "unrelated": 8,
+        "unrelated": 9,
         "oldOrUnknownDate": 0,
         "ended": 0,
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://www.kfckorea.com/promotion/promotionList/A801",
       "fallbackQueries": [
         "KFC 프라이 신메뉴",
@@ -563,7 +664,7 @@
       "fallbackArticles": [
         "https://www.kfckorea.com/promotion/newMenu/detail/1135"
       ],
-      "verifiedDetails": 8,
+      "verifiedDetails": 9,
       "remaining": 0
     },
     {
@@ -582,7 +683,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-17T06:05:03.735Z",
+      "lastReachableAt": "2026-12-18T05:35:05.989Z",
       "collectionUrl": "https://popeyes.co.kr/event",
       "fallbackQueries": [
         "파파이스 케이준후라이",
@@ -598,9 +699,9 @@
   "summary": {
     "sources": 12,
     "reachable": 10,
-    "detailCandidates": 67,
-    "detailChecked": 65,
-    "detailVerified": 47,
+    "detailCandidates": 68,
+    "detailChecked": 66,
+    "detailVerified": 50,
     "detailRemaining": 2,
     "newOfficial": 0,
     "photoEnriched": 0,
@@ -613,7 +714,7 @@
     "unavailable": 4,
     "unconfirmed": 14
   },
-  "lastCompletedAt": "2026-12-17T06:07:31.124Z",
+  "lastCompletedAt": "2026-12-18T05:37:31.556Z",
   "deduplication": {
     "removed": 14,
     "method": "cross-publisher content and campaign matching"
