@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-19T05:26:00.081Z",
+  "checkedAt": "2026-12-20T05:16:13.616Z",
   "schedule": "Daily 09:17 KST; recovery at 12:47 KST if needed; GitHub scheduling may be delayed",
   "news": {
     "lookbackDays": 14,
     "feedsSucceeded": 191,
     "failedFeeds": 2,
-    "newsCandidates": 639,
-    "googleCandidates": 1099,
+    "newsCandidates": 641,
+    "googleCandidates": 1005,
     "newVerified": 8,
     "availableQueries": 168,
     "attemptedBingQueries": 168,
@@ -211,12 +211,14 @@
     ],
     "failures": [
       {
-        "query": "감자튀김 양념가루 신제품",
-        "reason": "RSS 형식이 아닌 응답입니다."
+        "query": "감자튀김 재출시",
+        "provider": "Google",
+        "reason": "HTTP 429"
       },
       {
-        "query": "감자튀김 한정판 굿즈",
-        "reason": "RSS 형식이 아닌 응답입니다."
+        "query": "후렌치후라이 할인",
+        "provider": "Google",
+        "reason": "HTTP 429"
       }
     ],
     "note": "Google News RSS publisher redirects are not assumed to be canonical article URLs. All Bing terms are attempted each collection with bounded concurrency and transient-error retries."
@@ -277,7 +279,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.mcdonalds.co.kr/kor/promotion/detail.do?seq=404",
       "indexedCandidates": 0,
       "browserFallback": true,
@@ -299,14 +301,16 @@
     {
       "brand": "버거킹",
       "url": "https://www.burgerking.co.kr/event",
-      "reachable": true,
+      "reachable": false,
       "candidates": 0,
       "checked": 0,
       "added": 0,
       "relevant": 0,
       "errors": [
         "fetch failed",
-        "fetch failed"
+        "fetch failed",
+        "The operation was aborted due to timeout",
+        "브라우저 보조 수집 실패: browser returned no HTML"
       ],
       "excluded": {
         "unrelated": 0,
@@ -316,18 +320,14 @@
         "duplicate": 0
       },
       "lastReachableAt": "2026-12-19T05:26:00.081Z",
-      "collectionUrl": "https://pf.kakao.com/_xcBxnxah",
       "indexedCandidates": 0,
-      "browserCandidates": 0,
       "fallbackQueries": [
         "버거킹 감자튀김",
         "버거킹 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
         "버거킹 감자튀김 종료 연장",
         "버거킹 쉐이킹프라이 행사"
       ],
-      "fallbackArticles": [],
-      "verifiedDetails": 0,
-      "remaining": 0
+      "fallbackArticles": []
     },
     {
       "brand": "맘스터치",
@@ -389,7 +389,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.frankburger.co.kr/board/index.php?board=event_01&tab=3&type=list",
       "fallbackQueries": [
         "프랭크버거 감자튀김",
@@ -417,7 +417,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.shinsegaefood.com/company/pr/news_list.sf?pagging=2",
       "fallbackQueries": [
         "노브랜드버거 감자튀김",
@@ -447,7 +447,7 @@
         "blockedDetail": 16,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.smdnewsroom.co.kr/?s=%EC%89%90%EC%9D%B4%ED%81%AC%EC%89%91",
       "fallbackQueries": [
         "쉐이크쉑 감자튀김",
@@ -475,7 +475,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.fiveguys.co.kr/%EB%AA%A8%EB%93%A0-%EC%86%8C%EC%8B%9D-%EB%B3%B4%EA%B8%B0/",
       "fallbackQueries": [
         "파이브가이즈 감자튀김",
@@ -490,12 +490,15 @@
     {
       "brand": "다운타우너",
       "url": "https://pf.kakao.com/_feexixj",
-      "reachable": true,
+      "reachable": false,
       "candidates": 0,
       "checked": 0,
       "added": 0,
       "relevant": 0,
-      "errors": [],
+      "errors": [
+        "The operation was aborted due to timeout",
+        "브라우저 보조 수집 실패: browser returned no HTML"
+      ],
       "excluded": {
         "unrelated": 0,
         "oldOrUnknownDate": 0,
@@ -504,27 +507,26 @@
         "duplicate": 0
       },
       "lastReachableAt": "2026-12-19T05:26:00.081Z",
-      "collectionUrl": "https://pf.kakao.com/_feexixj",
       "indexedCandidates": 0,
-      "browserCandidates": 0,
       "fallbackQueries": [
         "다운타우너 감자튀김",
         "다운타우너 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
         "다운타우너 감자튀김 종료 연장"
       ],
-      "fallbackArticles": [],
-      "verifiedDetails": 0,
-      "remaining": 0
+      "fallbackArticles": []
     },
     {
       "brand": "바스버거",
       "url": "https://pf.kakao.com/_AXkns",
-      "reachable": true,
+      "reachable": false,
       "candidates": 0,
       "checked": 0,
       "added": 0,
       "relevant": 0,
-      "errors": [],
+      "errors": [
+        "The operation was aborted due to timeout",
+        "브라우저 보조 수집 실패: browser returned no HTML"
+      ],
       "excluded": {
         "unrelated": 0,
         "oldOrUnknownDate": 0,
@@ -533,17 +535,13 @@
         "duplicate": 0
       },
       "lastReachableAt": "2026-12-19T05:26:00.081Z",
-      "collectionUrl": "https://pf.kakao.com/_AXkns",
       "indexedCandidates": 0,
-      "browserCandidates": 0,
       "fallbackQueries": [
         "바스버거 감자튀김",
         "바스버거 (감자튀김 OR 감튀 OR 포테이토 OR 프라이 OR 양념감자) 행사",
         "바스버거 감자튀김 종료 연장"
       ],
-      "fallbackArticles": [],
-      "verifiedDetails": 0,
-      "remaining": 0
+      "fallbackArticles": []
     },
     {
       "brand": "KFC",
@@ -561,7 +559,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://www.kfckorea.com/promotion/promotionList/A801",
       "fallbackQueries": [
         "KFC 프라이 신메뉴",
@@ -591,7 +589,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-19T05:26:00.081Z",
+      "lastReachableAt": "2026-12-20T05:16:13.616Z",
       "collectionUrl": "https://popeyes.co.kr/event",
       "fallbackQueries": [
         "파파이스 케이준후라이",
@@ -606,7 +604,7 @@
   ],
   "summary": {
     "sources": 12,
-    "reachable": 10,
+    "reachable": 7,
     "detailCandidates": 68,
     "detailChecked": 66,
     "detailVerified": 50,
@@ -619,10 +617,10 @@
   "rechecks": {
     "checked": 19,
     "changed": 0,
-    "unavailable": 4,
-    "unconfirmed": 14
+    "unavailable": 5,
+    "unconfirmed": 13
   },
-  "lastCompletedAt": "2026-12-19T05:28:18.486Z",
+  "lastCompletedAt": "2026-12-20T05:19:48.391Z",
   "deduplication": {
     "removed": 14,
     "method": "cross-publisher content and campaign matching"
