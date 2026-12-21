@@ -3,8 +3,7 @@
   'use strict';
   const grid = document.querySelector('#dex-grid');
   const shell = grid.closest('.dex-dial');
-  const prev = document.querySelector('#dex-dial-left');
-  const next = document.querySelector('#dex-dial-right');
+  const slider = document.querySelector('#dex-scroll');
   const label = document.querySelector('#dex-dial-number');
   const detail = document.querySelector('#dex-detail');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,9 +13,37 @@
 
   const logical = pos => (pos - buffer + cards.length) % cards.length;
   const closest = () => Math.max(0, Math.min(rail.length - 1, Math.round(grid.scrollLeft / stride)));
+  // Measure distance in card pitches, independent of the scaled hit boxes.
+  let hoverOffset = 0;
+  function dock() {
+    frame = 0;
+    if (!cards.length || reduced.matches || !stride) return;
+    const focus = grid.scrollLeft/stride + hoverOffset;
+    rail.forEach((card,i)=>{
+      const distance = i-focus;
+      const weight = Math.exp(-.95*distance*distance);
+      const scale = (.83+.17*weight).toFixed(3);
+      if (card.style.getPropertyValue('--dock-scale') === scale) return;
+      card.style.setProperty('--dock-scale',scale);
+      card.style.setProperty('--dock-rise',(-7*weight).toFixed(1)+'px');
+    });
+  }
+  function hover(offset) {
+    hoverOffset = offset;
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  grid.addEventListener('pointermove',e=>{
+    if (e.pointerType!=='mouse' || drag || e.buttons || !stride || reduced.matches) return;
+    const box=grid.getBoundingClientRect();
+    hover((e.clientX-box.left-box.width/2)/stride);
+  });
+  grid.addEventListener('pointerleave',()=>hover(0));
+  grid.addEventListener('pointerdown',()=>hover(0));
+  reduced.addEventListener('change',()=>hover(0));
   function sync() {
     frame = 0;
     if (!cards.length) return;
+    dock();
     const pos = closest();
     if (pos === active) return;
     active = pos;
@@ -32,8 +59,8 @@
       else card.removeAttribute('aria-current');
     });
     label.textContent = number(index+1) + ' / ' + number(cards.length);
-    prev.disabled = !buffer && index === 0;
-    next.disabled = !buffer && index === cards.length - 1;
+    slider.value = String(index+1);
+    slider.setAttribute('aria-valuetext',label.textContent+' · '+cards[index].getAttribute('aria-label'));
   }
   function go(pos, instant=false) {
     if (!cards.length) return;
@@ -84,6 +111,9 @@
     cards = [...grid.querySelectorAll('button[data-friend-id]:not([hidden])')];
     active = -1;
     target = null;
+    hoverOffset = 0;
+    slider.max = String(Math.max(1,cards.length));
+    slider.disabled = cards.length<2;
     shell.hidden = !cards.length;
     if (!cards.length) {label.textContent = '0 / 0';return;}
     const width = parseFloat(getComputedStyle(cards[0]).width);
@@ -99,12 +129,15 @@
     sync();
   }
   grid.addEventListener('scroll',()=>{
-    if (!frame) frame = requestAnimationFrame(sync);
+    hover(0);
     clearTimeout(settled);
     settled = setTimeout(settle,150);
   },{passive:true});
-  prev.addEventListener('click',()=>step(-1));
-  next.addEventListener('click',()=>step(1));
+  slider.addEventListener('input',()=>{
+    hoverOffset = 0;
+    go(buffer + slider.valueAsNumber - 1,true);
+    sync();
+  });
   grid.addEventListener('keydown',e=>{
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || !cards.length) return;
     e.preventDefault();

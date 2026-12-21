@@ -151,7 +151,7 @@
 .dex-page .dex-tile:is(.is-selected,.is-dial-current){background:#fff6e9;border-color:#dc5149;box-shadow:none}
 .dex-page .dex-search,.dex-page .dex-sort{background:none;box-shadow:none}
 .dex-page .dex-tools :is(.dex-search input,.dex-sort select),
-.dex-page .dex-filters button,.dex-page .dex-dial-controls button,.dex-page :is(.dex-arrow,.dex-close){
+.dex-page .dex-filters button,.dex-page :is(.dex-arrow,.dex-close){
   background:#fffdf9;border:1px solid #ddd7cd;box-shadow:none;
 }
 .dex-page .dex-filters button[aria-pressed=true]{background:#e33b3b;border-color:#e33b3b;color:#fff;box-shadow:none}
@@ -240,11 +240,31 @@ body.dex-page #main .dex-masthead-title>p:last-child { margin:10px 0 0; font-siz
   .dex-page .dex-dial .dex-tile:hover {transform:scale(1);opacity:1;border-color:var(--dex-red);box-shadow:0 6px 18px #2924160d}
 }
 .dex-page .dex-dial .dex-tile:active {transform:scale(.975)}
-.dex-page .dex-dial-controls {display:flex;justify-content:center;align-items:center;gap:15px}
-.dex-page .dex-dial-controls button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0; color:#381c17}
-.dex-page .dex-dial-controls button svg {width:22px;height:22px}
-.dex-page .dex-dial-controls button:disabled {opacity:.35;cursor:default}
-.dex-page .dex-dial-controls button:not(:disabled):hover {color:var(--dex-red);border-color:currentColor}
+/* Native range keyboard support with a narrow thumb and a 44px hit area. */
+.dex-page .dex-dial-controls {display:flex;justify-content:center;align-items:center;gap:14px}
+.dex-page #dex-scroll {
+  appearance:none; -webkit-appearance:none; cursor:pointer; width:min(46vw,360px);
+  border:0; background:transparent; height:44px; padding:0; margin:0;
+  --rail:#dfdbd4; --handle:clamp(30px,6vw,54px);
+}
+.dex-page #dex-scroll::-webkit-slider-runnable-track {background:var(--rail);height:4px;border-radius:4px}
+.dex-page #dex-scroll::-moz-range-track {background:var(--rail);height:4px;border-radius:4px}
+.dex-page #dex-scroll::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none; width:var(--handle); height:6px; margin-top:-1px;
+  background:var(--dex-red); border:0; border-radius:6px; cursor:grab
+}
+.dex-page #dex-scroll::-moz-range-thumb {
+  width:var(--handle); height:6px; background:var(--dex-red); border:0; border-radius:6px; cursor:grab
+}
+.dex-page #dex-scroll:focus-visible {outline:2px solid var(--dex-red);outline-offset:1px;border-radius:7px}
+.dex-page #dex-scroll:disabled {opacity:.4;cursor:default}
+@media(prefers-reduced-motion:no-preference) {
+  .dex-page .dex-dial .dex-grid .dex-tile {
+    transform:translateY(var(--dock-rise,0px)) scale(var(--dock-scale,1));
+    transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .2s,box-shadow .2s,background .2s,border-color .2s;
+  }
+  .dex-page .dex-dial .dex-grid .dex-tile:active:not([data-preview]) {opacity:.9}
+}
 body.dex-page #main #dex-dial-number {font-variant-numeric:tabular-nums; min-width:70px;text-align:center;font-size:14px;letter-spacing:.05em;color:#381c17}
 .dex-page #main .fx-footnote { text-align:center; margin-top:18px }
 @media(max-width:700px) {

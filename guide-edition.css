@@ -4,16 +4,7 @@ body.edition-page {
   --edition-muted: #563631;
   --edition-accent: #8e5050;
 }
-/* Keep the reading surface plain on both the desktop and touch stages. */
-body.edition-page.home-cinema .home-ambient[data-palette="white"],
-body.edition-page .home-ambient .stage-color-layer[data-color="white"] {
-  --stage-base: #fff;
-  --stage-color: #fff;
-  --stage-dots: 0 !important;
-  --stage-fries: 0 !important;
-  --fries-opacity: 0 !important;
-  --dots-opacity: 0 !important;
-}
+/* Inherit the home stage's white surface, floating dots and moving fries. */
 body.edition-page #main .clean-scene[data-palette="yellow"] {
   --edition-accent: #62291f;
 }
