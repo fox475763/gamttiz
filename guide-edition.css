@@ -4,26 +4,24 @@ body.edition-page {
   --edition-muted: #563631;
   --edition-accent: #8e5050;
 }
-body.edition-page .home-ambient[data-palette="white"],
-body.edition-page .stage-color-layer[data-color="white"] {
-  --stage-base: #fffaf0;
-  --stage-color: #fffaf0;
+/* Keep the reading surface plain on both the desktop and touch stages. */
+body.edition-page.home-cinema .home-ambient[data-palette="white"],
+body.edition-page .home-ambient .stage-color-layer[data-color="white"] {
+  --stage-base: #fff;
+  --stage-color: #fff;
+  --stage-dots: 0 !important;
+  --stage-fries: 0 !important;
+  --fries-opacity: 0 !important;
+  --dots-opacity: 0 !important;
 }
-body.edition-page .home-ambient[data-palette="red"],
-body.edition-page .stage-color-layer[data-color="red"] {
-  --stage-base: #e33b3b;
-  --stage-color: #e33b3b;
+body.edition-page #main .clean-scene[data-palette="yellow"] {
+  --edition-accent: #62291f;
 }
 body.edition-page #main .clean-scene .clean-lead {
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 body.edition-page #main .clean-copy .clean-lead + .clean-lead { margin-top: .85em }
-body.edition-page #main .clean-scene .guide-slogan {
-  margin-top: 1.5em;
-  font: 700 clamp(18px,1.8vw,28px)/1.2 GamttizEN,sans-serif;
-  color: #ffb511;
-}
 body.edition-page #main .guide-feature figure img {
   display: block;
   width: 100%;
@@ -60,7 +58,6 @@ body.edition-page #main .clean-examples figcaption span { word-break: keep-all }
   body.edition-page #main .guide-feature figure img { max-height: 26svh }
   .guide-logo { width: 70%; margin-bottom: 0 }
   .guide-colors i { height: 6svh }
-  body.edition-page #main .clean-scene .guide-slogan { margin-top: .75em }
 }
 body.edition-page #main .clean-examples figure { grid-template-rows: auto 1fr }
 body.edition-page #main .clean-examples figcaption { align-content: start; text-wrap: balance }
@@ -77,4 +74,74 @@ body.products-edition #main #holder-product .clean-product-visual img {
     height: 30svh;
   }
   body.products-edition #main #holder-product .clean-product-visual img { max-height: 26svh }
+}
+
+/* Project Info — technical plates share a copy column and an illustration column. */
+.guide-contents { display:flex; flex-wrap:wrap; gap:0 clamp(14px,1.65vw,28px) }
+body.project-edition #main .guide-contents .clean-link { font-size:clamp(12px,1vw,15px) }
+body.project-edition #main .system-spread>div:last-child { min-width:0 }
+body.project-edition #main .system-spread figcaption {
+  margin-top:clamp(8px,1.6vh,18px); text-align:center; color:#381c17;
+  font-weight:700; font-size:clamp(13px,1.14vw,17px); line-height:1.45;
+}
+.system-spread figcaption small { display:block; font-weight:400; font-size:.83em; color:#8e5050; margin-top:3px }
+.system-spread svg { width:100%; display:block; overflow:hidden }
+.guide-anatomy svg {height:min(51svh,510px)}
+.guide-series, .guide-parts, .guide-proof, .guide-crops, .guide-license {
+  display:grid; gap:clamp(8px,1.2vw,22px); align-items:start;
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+.guide-series { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.guide-series img, .guide-proof img, .guide-crops img, .guide-crops svg {
+  display:block; width:100%; height:min(33svh,24vw,360px); object-fit:contain;
+}
+.guide-proof img { object-fit:cover; height:min(35svh,20vw,320px) }
+.guide-parts {gap:0}
+.guide-crops {grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-crops :is(img,svg) {background:#fffaf0;padding:6%;height:min(32svh,22vw,340px);box-sizing:border-box}
+.guide-lockup {width:92%;justify-self:center}
+.guide-bounds {padding:7%;background:#fffaf0}
+.guide-bounds img {display:block;width:100%;outline:1px dashed #cf6b5266}
+.guide-lockup>div {display:grid; grid-template-columns:1fr 2fr;align-items:end;margin-top:clamp(20px,4vh,48px)}
+.guide-lockup svg {height:min(5vw,8svh,72px);width:auto;max-width:100%;margin:auto}
+.guide-lockup figure:first-child svg {aspect-ratio:360/424}
+.guide-lockup figure:last-child svg {aspect-ratio:2042/424}
+.guide-type {max-width:540px;justify-self:center;width:92%; color:#381c17}
+.guide-type>div {border-top:1px solid #dfd4c7;padding-block:clamp(13px,2.5vh,28px)}
+.guide-type span {display:block;color:#8e5050;font-size:13px;font-weight:700;margin-bottom:12px}
+.guide-type b,.guide-type i {display:block;font:700 clamp(22px,2.9vw,46px)/1.22 GamttizEN,sans-serif; color:#e33b3b}
+.guide-type i {font-weight:400;font-size:clamp(17px,2vw,31px);margin-top:8px}
+.guide-type strong {display:block;font-size:clamp(22px,2.4vw,36px);line-height:1.15}
+.guide-type small {display:block;color:#8e5050;font-size:13px;margin:4px 0 12px}
+.guide-type p {font-size:clamp(14px,1.18vw,18px);line-height:1.65;word-break:keep-all}
+.guide-license {grid-template-columns:repeat(2,minmax(0,1fr)); width:min(92%,55svh,540px);justify-self:center;gap:8%}
+.guide-license figure>img,.guide-back {display:block;width:100%;aspect-ratio:9/16;object-fit:contain}
+.guide-back {
+  container-type:inline-size;box-sizing:border-box;border:3px solid #381c17;border-radius:6% / 3.375%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.25;background:#fffaf0
+}
+.guide-back img:first-child {width:56%}
+.guide-back img:nth-child(2) {width:60%;height:50%;object-fit:contain;margin:8% 0 4%}
+.guide-back strong {font-size:9cqw}
+.guide-back span {font-size:6cqw}
+.guide-back small {border-top:1px solid #e4cfbb;width:78%;text-align:center;margin-top:7%;padding-top:4%;font:400 6cqw GamttizEN,sans-serif}
+@media(max-width:700px) and (orientation:portrait) {
+  .guide-anatomy svg { height:min(29svh,68vw) }
+  .guide-series img {height:22svh}
+  .guide-proof img {height:min(19svh,38vw)}
+  .guide-crops :is(img,svg) {height:min(21svh,43vw)}
+  .guide-lockup { width:min(86%,41svh) }
+  .guide-lockup svg { height:5svh }
+  .guide-license {width:min(90%,29svh)}
+  .guide-back {border-width:2px}
+  .guide-type {width:100%}
+  .guide-type>div {padding-block:10px}
+  .guide-type span,.guide-type small {font-size:11px;margin-bottom:5px}
+  .guide-type i {margin-top:4px}
+  .guide-type p {font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .guide-type>div { padding-block:6px }
+  .guide-type span,.guide-type small {font-size:10px;margin-bottom:4px}
+  .guide-type p {font-size:12px}
 }

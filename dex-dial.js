@@ -1,61 +1,177 @@
-/* Natural touch/wheel inertia + native snap; scrolling never opens a profile. */
-(()=>{
- 'use strict';
- const grid=document.querySelector('#dex-grid'),shell=document.querySelector('.dex-dial');
- const up=document.querySelector('#dex-dial-up'),down=document.querySelector('#dex-dial-down'),label=document.querySelector('#dex-dial-number'),detail=document.querySelector('#dex-detail');
- const {number}=GTZFriends,reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let active=null,frame=0;
- const rows=()=>[...grid.children].filter(b=>!b.hidden);
- function centerOf(el){const r=el.getBoundingClientRect();return r.top+r.height/2;}
- function nearest(list,center){
-   let best=null,distance=Infinity;
-   for(const b of list){const d=Math.abs(centerOf(b)-center);if(d<distance){best=b;distance=d;}}
-   return best;
- }
- function sync(){
-   frame=0;
-   const list=rows(),center=centerOf(grid);shell.hidden=list.length===0;
-   const picked=nearest(list,center),index=list.indexOf(picked);
-   if(picked!==active){if(active){active.classList.remove('is-dial-current');active.removeAttribute('aria-current');}active=picked;if(active){active.classList.add('is-dial-current');active.setAttribute('aria-current','true');}}
-   list.forEach((b,i)=>{b.classList.toggle('is-dial-near',Math.abs(i-index)===1);b.classList.toggle('is-dial-far',Math.abs(i-index)>1);});
-   label.textContent=active?'NO. '+number(Number(active.dataset.friendId)):'—';
-   up.disabled=index<=0;down.disabled=index<0||index>=list.length-1;
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
- function centerRow(b,behavior='smooth'){
-   if(!b||b.hidden)return;
-   const top=grid.scrollTop+centerOf(b)-centerOf(grid);
-   grid.scrollTo({top,behavior:reduced.matches?'instant':behavior});
-   schedule();
- }
- function reset(){
-   const list=rows();shell.hidden=list.length===0;
-   if(list.length){
-     // The first and last rows have matching spacer padding so either can sit at the center.
-     grid.scrollTo({top:0,behavior:'instant'});
-   }
-   schedule();
- }
- function step(delta,focus=false){
-   const list=rows();if(!list.length)return;
-   const origin=focus&&list.includes(document.activeElement)?document.activeElement:nearest(list,centerOf(grid));
-   const idx=Math.max(0,list.indexOf(origin)),target=list[Math.max(0,Math.min(list.length-1,idx+delta))];
-   if(focus)target.focus({preventScroll:true});
-   centerRow(target);
- }
- grid.addEventListener('scroll',schedule,{passive:true});
- up.addEventListener('click',()=>step(-1));
- down.addEventListener('click',()=>step(1));
- grid.addEventListener('keydown',e=>{
-   if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
-   e.preventDefault();
-   if(e.key==='ArrowUp'||e.key==='ArrowDown')step(e.key==='ArrowUp'?-1:1,true);
-   else{const list=rows(),target=e.key==='Home'?list[0]:list[list.length-1];if(target){target.focus({preventScroll:true});centerRow(target);}}
- });
- document.querySelector('#dex-search').addEventListener('input',reset);
- document.querySelector('#dex-sort').addEventListener('change',reset);
- document.querySelectorAll('[data-dex-filter]').forEach(b=>b.addEventListener('click',reset));
- detail.addEventListener('close',()=>{const selected=grid.querySelector('.is-selected:not([hidden])');if(selected)centerRow(selected,'instant');else schedule();});
- if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(active&&!active.hidden)centerRow(active,'instant');else schedule();});ro.observe(grid);}
- reset();
+/* Native horizontal snap with the same current / near / far transitions as the dial. */
+(() => {
+  'use strict';
+  const grid = document.querySelector('#dex-grid');
+  const shell = grid.closest('.dex-dial');
+  const prev = document.querySelector('#dex-dial-left');
+  const next = document.querySelector('#dex-dial-right');
+  const label = document.querySelector('#dex-dial-number');
+  const detail = document.querySelector('#dex-detail');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const {number} = GTZFriends;
+  let cards = [], rail = [], active = -1, buffer = 0, stride = 0;
+  let frame = 0, settled = 0, drag = null, target = null, suppressClick = false;
+
+  const logical = pos => (pos - buffer + cards.length) % cards.length;
+  const closest = () => Math.max(0, Math.min(rail.length - 1, Math.round(grid.scrollLeft / stride)));
+  function sync() {
+    frame = 0;
+    if (!cards.length) return;
+    const pos = closest();
+    if (pos === active) return;
+    active = pos;
+    const index = logical(pos);
+    rail.forEach((el,i) => {
+      el.classList.toggle('is-dial-current', i === pos);
+      el.classList.toggle('is-dial-near', Math.abs(i-pos) === 1);
+      el.classList.toggle('is-dial-far', Math.abs(i-pos) > 1);
+    });
+    cards.forEach((card,i) => {
+      card.tabIndex = i === index ? 0 : -1;
+      if (i === index) card.setAttribute('aria-current','true');
+      else card.removeAttribute('aria-current');
+    });
+    label.textContent = number(index+1) + ' / ' + number(cards.length);
+    prev.disabled = !buffer && index === 0;
+    next.disabled = !buffer && index === cards.length - 1;
+  }
+  function go(pos, instant=false) {
+    if (!cards.length) return;
+    target = Math.max(0, Math.min(pos,rail.length-1));
+    grid.scrollTo({left:target*stride, behavior:instant || reduced.matches ? 'instant' : 'smooth'});
+    clearTimeout(settled);
+    settled = setTimeout(settle, 170);
+  }
+  function settle() {
+    if (drag || !cards.length) return;
+    const pos = closest(), home = buffer + logical(pos);
+    // Switch from the visual continuation to the real card after native inertia.
+    if (home !== pos) grid.scrollTo({left:home*stride,behavior:'instant'});
+    target = null;
+    sync();
+    if (grid.contains(document.activeElement) && document.activeElement !== grid)
+      cards[logical(home)].focus({preventScroll:true});
+  }
+  function step(delta, focus=false) {
+    if (cards.length < 2) return;
+    let pos = (target ?? closest()) + delta;
+    if (buffer && (pos < 0 || pos >= rail.length)) {
+      go(buffer + logical(pos-delta),true);
+      pos = target + delta;
+    }
+    go(pos);
+    if (focus) cards[logical(target)].focus({preventScroll:true});
+  }
+  // Offscreen copies are presentation only. The 20 original buttons own all data and dialogs.
+  function preview(card) {
+    const el = document.createElement('div');
+    el.className = card.className;
+    el.setAttribute('aria-hidden','true');
+    el.dataset.preview = '';
+    el.innerHTML = card.innerHTML;
+    el.addEventListener('click',()=>card.click());
+    return el;
+  }
+  function reset(keep=false) {
+    const prior = keep && active >= 0 ? cards[logical(active)] : null;
+    clearTimeout(settled);
+    grid.querySelectorAll('[data-preview]').forEach(el=>el.remove());
+    for (const el of grid.children) {
+      el.classList.remove('is-dial-current','is-dial-near','is-dial-far');
+      el.removeAttribute('aria-current');
+      el.tabIndex = -1;
+    }
+    cards = [...grid.querySelectorAll('button[data-friend-id]:not([hidden])')];
+    active = -1;
+    target = null;
+    shell.hidden = !cards.length;
+    if (!cards.length) {label.textContent = '0 / 0';return;}
+    const width = parseFloat(getComputedStyle(cards[0]).width);
+    stride = width + parseFloat(getComputedStyle(grid).columnGap);
+    const side = Math.ceil((grid.clientWidth-width)/(2*stride));
+    buffer = cards.length > 2*side+1 ? Math.min(side+2, cards.length) : 0;
+    if (buffer) {
+      grid.prepend(...cards.slice(-buffer).map(preview));
+      grid.append(...cards.slice(0,buffer).map(preview));
+    }
+    rail = [...grid.children].filter(el=>!el.hidden);
+    go(buffer + Math.max(0,cards.indexOf(prior)),true);
+    sync();
+  }
+  grid.addEventListener('scroll',()=>{
+    if (!frame) frame = requestAnimationFrame(sync);
+    clearTimeout(settled);
+    settled = setTimeout(settle,150);
+  },{passive:true});
+  prev.addEventListener('click',()=>step(-1));
+  next.addEventListener('click',()=>step(1));
+  grid.addEventListener('keydown',e=>{
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || !cards.length) return;
+    e.preventDefault();
+    if (e.key.startsWith('Arrow')) step(e.key==='ArrowLeft'?-1:1,true);
+    else {
+      const index = e.key==='Home'?0:cards.length-1;
+      cards[index].focus({preventScroll:true});
+      go(buffer+index);
+    }
+  });
+  // Horizontal trackpad gestures and touch retain the browser's inertia.
+  let lastWheel=0, sum=0, lastStep=0;
+  grid.addEventListener('wheel',e=>{
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX)>=Math.abs(e.deltaY) || cards.length<2) return;
+    const bounds = grid.getBoundingClientRect();
+    if (bounds.top < -1 || bounds.bottom > innerHeight+1) return;
+    const now=performance.now();
+    if (now-lastWheel>160 || Math.sign(sum)!==Math.sign(e.deltaY)) sum=0;
+    lastWheel=now;
+    if ((logical(closest())===0 && e.deltaY<0) || (logical(closest())===cards.length-1 && e.deltaY>0)) return;
+    e.preventDefault();
+    sum+=e.deltaY*(e.deltaMode ? 40 : 1);
+    if (Math.abs(sum)>=32 && now-lastStep>230) {
+      step(Math.sign(sum)); sum=0; lastStep=now;
+    }
+  },{passive:false});
+  grid.addEventListener('pointerdown',e=>{
+    suppressClick=false;
+    if (e.pointerType!=='mouse' || e.button!==0 || cards.length<2) return;
+    drag={id:e.pointerId,x:e.clientX,left:grid.scrollLeft,start:closest()};
+  });
+  grid.addEventListener('pointermove',e=>{
+    if (!drag || e.pointerId!==drag.id) return;
+    const delta=drag.x-e.clientX;
+    if (!suppressClick && Math.abs(delta)<6) return;
+    if (!suppressClick) {
+      suppressClick=true;
+      grid.setPointerCapture(e.pointerId);
+      grid.classList.add('is-dragging');
+    }
+    grid.scrollLeft=drag.left+delta;
+  });
+  function release(e) {
+    if (!drag || drag.id!==e.pointerId) return;
+    const delta=(grid.scrollLeft-drag.left)/stride;
+    const start=drag.start;
+    drag=null;
+    if (!suppressClick) return;
+    grid.classList.remove('is-dragging');
+    go(start+(Math.abs(delta)>.15 ? Math.sign(delta)*Math.max(1,Math.round(Math.abs(delta))) : 0));
+    setTimeout(()=>{suppressClick=false},0);
+  }
+  grid.addEventListener('pointerup',release);
+  grid.addEventListener('pointercancel',release);
+  grid.addEventListener('lostpointercapture',release);
+  grid.addEventListener('click',e=>{
+    if(suppressClick){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+  document.querySelector('#dex-search').addEventListener('input',()=>reset());
+  document.querySelector('#dex-sort').addEventListener('change',()=>reset());
+  document.querySelectorAll('[data-dex-filter]').forEach(b=>b.addEventListener('click',()=>reset()));
+  detail.addEventListener('close',()=>{
+    const index=cards.findIndex(el=>el.classList.contains('is-selected'));
+    if (index>=0) {go(buffer+index,true);sync();}
+  });
+  grid.tabIndex=-1;
+  reset();
+  if ('ResizeObserver' in window) new ResizeObserver(()=>reset(true)).observe(grid);
+  else window.addEventListener('resize',()=>reset(true));
 })();
