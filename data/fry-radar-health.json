@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-25T06:23:12.898Z",
+  "checkedAt": "2026-12-26T06:10:07.636Z",
   "schedule": "Daily 09:17 KST; recovery at 12:47 KST if needed; GitHub scheduling may be delayed",
   "news": {
     "lookbackDays": 14,
     "feedsSucceeded": 193,
     "failedFeeds": 0,
-    "newsCandidates": 601,
-    "googleCandidates": 1085,
+    "newsCandidates": 608,
+    "googleCandidates": 1081,
     "newVerified": 2,
     "availableQueries": 168,
     "attemptedBingQueries": 168,
@@ -268,7 +268,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.mcdonalds.co.kr/kor/promotion/detail.do?seq=404",
       "indexedCandidates": 0,
       "browserFallback": true,
@@ -306,7 +306,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://pf.kakao.com/_xcBxnxah",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -317,6 +317,7 @@
         "버거킹 쉐이킹프라이 행사"
       ],
       "fallbackArticles": [
+        "https://www.msn.com/ko-kr/%EC%9D%8C%EC%8B%9D-%EB%B0%8F-%EC%9D%8C%EB%A3%8C/%EC%9D%BC%EB%B0%98/%EB%B2%84%EA%B1%B0%EB%8A%94-7000%EC%9B%90-%EC%88%9C%EC%82%B4%EC%B9%98%ED%82%A8%EC%9D%80-9900%EC%9B%90-%EC%97%B0%EB%A7%90-%EC%99%B8%EC%8B%9D-%ED%95%A0%EC%9D%B8%EC%A0%84/ar-AA2kkPqY",
         "https://www.inthenews.co.kr/news/article.html?no=96202",
         "https://www.slist.kr/news/articleView.html?idxno=791236",
         "https://www.msn.com/ko-kr/%EC%9D%8C%EC%8B%9D-%EB%B0%8F-%EC%9D%8C%EB%A3%8C/%EC%9D%8C%EB%A3%8C/%EB%B2%84%EA%B1%B0%ED%82%B9-2026-%EB%B2%84%EA%B1%B0%ED%82%B9-%EC%96%B4%EC%9B%8C%EC%A6%88-%EC%A7%84%ED%96%89-6%EA%B0%9C-%EB%B6%80%EB%AC%B8-%EC%88%98%EC%83%81%EC%9E%91-%EC%84%A0%EC%A0%95/ar-AA2k1e3l",
@@ -366,6 +367,7 @@
         "맘스터치 포테이토 프로모션"
       ],
       "fallbackArticles": [
+        "https://www.msn.com/ko-kr/%EC%9D%8C%EC%8B%9D-%EB%B0%8F-%EC%9D%8C%EB%A3%8C/%EC%9D%BC%EB%B0%98/%EB%B2%84%EA%B1%B0%EB%8A%94-7000%EC%9B%90-%EC%88%9C%EC%82%B4%EC%B9%98%ED%82%A8%EC%9D%80-9900%EC%9B%90-%EC%97%B0%EB%A7%90-%EC%99%B8%EC%8B%9D-%ED%95%A0%EC%9D%B8%EC%A0%84/ar-AA2kkPqY",
         "https://www.cstimes.com/news/articleView.html?idxno=726691"
       ]
     },
@@ -385,7 +387,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.frankburger.co.kr/board/index.php?board=event_01&tab=3&type=list",
       "fallbackQueries": [
         "프랭크버거 감자튀김",
@@ -413,7 +415,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.shinsegaefood.com/company/pr/news_list.sf?pagging=2",
       "fallbackQueries": [
         "노브랜드버거 감자튀김",
@@ -441,7 +443,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.smdnewsroom.co.kr/?s=%EC%89%90%EC%9D%B4%ED%81%AC%EC%89%91",
       "indexedCandidates": 0,
       "browserFallback": true,
@@ -472,7 +474,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.fiveguys.co.kr/%EB%AA%A8%EB%93%A0-%EC%86%8C%EC%8B%9D-%EB%B3%B4%EA%B8%B0/",
       "fallbackQueries": [
         "파이브가이즈 감자튀김",
@@ -500,7 +502,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://pf.kakao.com/_feexixj",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -529,7 +531,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://pf.kakao.com/_AXkns",
       "indexedCandidates": 0,
       "browserCandidates": 0,
@@ -558,7 +560,7 @@
         "blockedDetail": 0,
         "duplicate": 0
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://www.kfckorea.com/promotion/promotionList/A801",
       "fallbackQueries": [
         "KFC 프라이 신메뉴",
@@ -588,7 +590,7 @@
         "blockedDetail": 0,
         "duplicate": 1
       },
-      "lastReachableAt": "2026-12-25T06:23:12.898Z",
+      "lastReachableAt": "2026-12-26T06:10:07.636Z",
       "collectionUrl": "https://popeyes.co.kr/event",
       "fallbackQueries": [
         "파파이스 케이준후라이",
@@ -610,16 +612,16 @@
     "detailRemaining": 5,
     "newOfficial": 0,
     "photoEnriched": 0,
-    "stored": 24,
+    "stored": 25,
     "status": "partial"
   },
   "rechecks": {
-    "checked": 24,
+    "checked": 25,
     "changed": 0,
     "unavailable": 4,
-    "unconfirmed": 19
+    "unconfirmed": 20
   },
-  "lastCompletedAt": "2026-12-25T06:25:38.987Z",
+  "lastCompletedAt": "2026-12-26T06:12:33.938Z",
   "deduplication": {
     "removed": 14,
     "method": "cross-publisher content and campaign matching"
